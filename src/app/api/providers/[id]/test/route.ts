@@ -71,11 +71,6 @@ const OAUTH_TEST_CONFIG = {
     checkExpiry: true,
     refreshable: true,
   },
-  kilocode: {
-    // Kilo OAuth does not expose a stable user-info endpoint in all environments.
-    // Validate using token presence/expiry as a lightweight auth check.
-    checkExpiry: true,
-  },
   cline: {
     // Cline's /api/v1/models endpoint frequently returns stale auth errors even
     // with fresh tokens. Use checkExpiry instead — actual connectivity is validated
@@ -91,7 +86,7 @@ const OAUTH_TEST_CONFIG = {
 
 const CLI_RUNTIME_PROVIDER_MAP = {
   cline: "cline",
-  kilocode: "kilo",
+
   qoder: "qoder",
 };
 

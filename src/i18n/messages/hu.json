@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Gyári Droid - Kézi konfiguráció",
     "openClawManualConfiguration": "Open Claw – Manuális konfiguráció",
     "clineManualConfiguration": "Cline kézi konfiguráció",
-    "kiloManualConfiguration": "Kiló kód kézi konfiguráció",
     "whenToUseLabel": "Mikor kell használni",
     "openToolDocs": "Nyissa meg az eszközdokumentumokat",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Használja, ha egy könnyű terminálügynökre van szüksége, amely a gyors kódolásra és parancsvégrehajtási ciklusokra összpontosít.",
       "openclaw": "Akkor használja, ha Open Claw stílusú kódoló ügynököt szeretne, de az OmniRoute házirendeken keresztül irányítja.",
       "cline": "Akkor használja, ha kódoló ügynököket konfigurál a szerkesztőkön belül, és irányított beállítást szeretne az OmniRoute modellekkel.",
-      "kilo": "Akkor használja, ha a munkafolyamat a Kilo Code parancsoktól és a gyors iteratív szerkesztésektől függ.",
       "cursor": "Használja a Kurzorban való kódoláshoz, és egyéni OpenAI-kompatibilis modellekre van szüksége az OmniRoute-on keresztül.",
       "continue": "Használja a Continue futtatásakor az IDE-ben, és hordozható JSON-alapú szolgáltatói konfigurációra van szüksége.",
       "opencode": "Akkor használja, ha a terminál-natív ügynökfuttatásokat és az OpenCode-on keresztüli parancsfájl-automatizálást részesíti előnyben.",
@@ -648,7 +646,6 @@
       "droid": "Gyári Droid AI-asszisztens",
       "openclaw": "Nyissa meg a Claw AI Assistant alkalmazást",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "Kilo Code AI Assistant CLI",
       "cursor": "Kurzor AI kódszerkesztő",
       "continue": "Az AI-asszisztens folytatása",
       "opencode": "OpenCode AI coding agent (Terminal)",

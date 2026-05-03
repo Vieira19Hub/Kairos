@@ -44,14 +44,7 @@ export const OAUTH_PROVIDERS = {
     color: "#1E40AF",
     textIcon: "KC",
   },
-  kilocode: {
-    id: "kilocode",
-    alias: "kc",
-    name: "Kilo Code",
-    icon: "code",
-    color: "#FF6B35",
-    textIcon: "KC",
-  },
+
   cline: {
     id: "cline",
     alias: "cl",
@@ -422,16 +415,7 @@ export const APIKEY_PROVIDERS = {
     website: "https://synthetic.new",
     passthroughModels: true,
   },
-  "kilo-gateway": {
-    id: "kilo-gateway",
-    alias: "kg",
-    name: "Kilo Gateway",
-    icon: "hub",
-    color: "#617A91",
-    textIcon: "KG",
-    website: "https://kilo.ai",
-    passthroughModels: true,
-  },
+
   vertex: {
     id: "vertex",
     alias: "vertex",

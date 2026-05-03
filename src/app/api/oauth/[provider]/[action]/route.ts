@@ -87,8 +87,8 @@ export async function GET(
 
       // Request device code (through proxy if configured)
       let deviceData;
-      if (provider === "github" || provider === "kiro" || provider === "kilocode") {
-        // GitHub, Kiro, and KiloCode don't use PKCE for device code
+      if (provider === "github" || provider === "kiro") {
+        // GitHub and Kiro don't use PKCE for device code
         deviceData = await runWithProxyContext(proxy, () => (requestDeviceCode as any)(provider));
       } else {
         // Qwen and other providers use PKCE
@@ -304,7 +304,7 @@ export async function POST(
 
       // Poll for token (through proxy if configured)
       let result;
-      if (provider === "github" || provider === "kimi-coding" || provider === "kilocode") {
+      if (provider === "github" || provider === "kimi-coding") {
         // For providers that don't use PKCE (like GitHub, Kiro, Kimi Coding), don't pass codeVerifier
         result = await runWithProxyContext(proxy, () =>
           (pollForToken as any)(provider, deviceCode)

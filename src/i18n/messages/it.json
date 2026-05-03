@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Droid di fabbrica - Configurazione manuale",
     "openClawManualConfiguration": "Open Claw - Configurazione manuale",
     "clineManualConfiguration": "Configurazione manuale della linea",
-    "kiloManualConfiguration": "Configurazione manuale del codice Kilo",
     "whenToUseLabel": "Quando usarlo",
     "openToolDocs": "Apri i documenti dello strumento",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Da utilizzare quando è necessario un agente terminale leggero incentrato sulla codifica rapida e sui cicli di esecuzione dei comandi.",
       "openclaw": "Da utilizzare quando si desidera un agente di codifica in stile Open Claw ma instradato tramite policy OmniRoute.",
       "cline": "Da utilizzare quando si configurano agenti di codifica all'interno degli editor e si desidera un'impostazione guidata con i modelli OmniRoute.",
-      "kilo": "Da utilizzare quando il flusso di lavoro dipende dai comandi Kilo Code e da modifiche iterative rapide.",
       "cursor": "Da utilizzare durante la codifica in Cursor e sono necessari modelli personalizzati compatibili con OpenAI tramite OmniRoute.",
       "continue": "Da utilizzare quando si esegue Continue negli IDE ed è necessaria la configurazione portatile del provider basato su JSON.",
       "opencode": "Utilizzalo quando preferisci l'esecuzione dell'agente nativo del terminale e l'automazione basata su script tramite OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Assistente AI Droid di fabbrica",
       "openclaw": "Apri l'Assistente AI Claw",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "CLI dell'Assistente AI Kilo Code",
       "cursor": "Editor del codice AI del cursore",
       "continue": "Continua Assistente AI",
       "opencode": "OpenCode AI coding agent (Terminal)",

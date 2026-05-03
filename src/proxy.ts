@@ -17,6 +17,16 @@ export async function proxy(request: any) {
   const response = NextResponse.next();
   response.headers.set("X-Request-Id", requestId);
 
+  // Enable CORS for HUD requests
+  response.headers.set("Access-Control-Allow-Origin", "*");
+  response.headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  response.headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  // Handle pre-flight requests
+  if (request.method === "OPTIONS") {
+    return new NextResponse(null, { status: 204, headers: response.headers });
+  }
+
   // ──────────────── Pre-flight: Reject during shutdown drain ────────────────
   if (isDraining() && pathname.startsWith("/api/")) {
     return NextResponse.json(

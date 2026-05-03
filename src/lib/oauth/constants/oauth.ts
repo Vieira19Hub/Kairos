@@ -97,13 +97,6 @@ export const KIMI_CODING_CONFIG = {
   tokenUrl: "https://auth.kimi.com/api/oauth/token",
 };
 
-// KiloCode OAuth Configuration (Custom Device Auth Flow)
-export const KILOCODE_CONFIG = {
-  apiBaseUrl: "https://api.kilo.ai",
-  initiateUrl: "https://api.kilo.ai/api/device-auth/codes",
-  pollUrlBase: "https://api.kilo.ai/api/device-auth/codes",
-};
-
 // Cline OAuth Configuration (Local Callback Flow via app.cline.bot)
 export const CLINE_CONFIG = {
   appBaseUrl: "https://app.cline.bot",
@@ -239,6 +232,5 @@ export const PROVIDERS = {
   GITHUB: "github",
   KIRO: "kiro",
   CURSOR: "cursor",
-  KILOCODE: "kilocode",
   CLINE: "cline",
 };

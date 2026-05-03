@@ -174,13 +174,12 @@ export default function OAuthModal({
     try {
       setError(null);
 
-      // Device code flow (GitHub, Qwen, Kiro, Kimi Coding, KiloCode)
+      // Device code flow (GitHub, Qwen, Kiro, Kimi Coding)
       if (
         provider === "github" ||
         provider === "qwen" ||
         provider === "kiro" ||
-        provider === "kimi-coding" ||
-        provider === "kilocode"
+        provider === "kimi-coding"
       ) {
         setIsDeviceCode(true);
         setStep("waiting");
@@ -620,7 +619,7 @@ export default function OAuthModal({
                   <a
                     href="https://github.com/diegosouzapw/OmniRoute#oauth-on-a-remote-server"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="underline"
                   >
                     configure your own OAuth credentials

@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Droid Kilang - Konfigurasi Manual",
     "openClawManualConfiguration": "Cakar Terbuka - Konfigurasi Manual",
     "clineManualConfiguration": "Konfigurasi Manual Cline",
-    "kiloManualConfiguration": "Konfigurasi Manual Kod Kilo",
     "whenToUseLabel": "Bila nak guna",
     "openToolDocs": "Buka dokumen alat",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Gunakan apabila anda memerlukan ejen terminal ringan yang menumpukan pada pengekodan pantas dan gelung pelaksanaan perintah.",
       "openclaw": "Gunakan apabila anda mahukan ejen pengekodan gaya Open Claw tetapi dihalakan melalui dasar OmniRoute.",
       "cline": "Gunakan apabila anda mengkonfigurasi ejen pengekodan dalam editor dan mahukan persediaan berpandu dengan model OmniRoute.",
-      "kilo": "Gunakan apabila aliran kerja anda bergantung pada arahan Kilo Code dan pengeditan berulang yang pantas.",
       "cursor": "Gunakan semasa pengekodan dalam Kursor dan anda memerlukan model serasi OpenAI tersuai melalui OmniRoute.",
       "continue": "Gunakan semasa menjalankan Teruskan dalam IDE dan anda memerlukan konfigurasi pembekal berasaskan JSON mudah alih.",
       "opencode": "Gunakan apabila anda lebih suka ejen terminal-native run dan automasi skrip melalui OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Pembantu AI Droid Kilang",
       "openclaw": "Buka Pembantu AI Claw",
       "cline": "Pembantu Pengekodan AI Cline CLI",
-      "kilo": "Kilo Code AI Assistant CLI",
       "cursor": "Editor Kod AI Kursor",
       "continue": "Teruskan AI Assistant",
       "opencode": "OpenCode AI coding agent (Terminal)",

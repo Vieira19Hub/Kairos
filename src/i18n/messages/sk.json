@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Továrenský Droid - Manuálna konfigurácia",
     "openClawManualConfiguration": "Open Claw - Manuálna konfigurácia",
     "clineManualConfiguration": "Manuálna konfigurácia Cline",
-    "kiloManualConfiguration": "Manuálna konfigurácia Kilo Code",
     "whenToUseLabel": "Kedy použiť",
     "openToolDocs": "Otvorte dokumentáciu nástroja",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Použite, keď potrebujete ľahkého terminálového agenta zameraného na rýchle kódovanie a slučky vykonávania príkazov.",
       "openclaw": "Použite, keď chcete kódovacieho agenta v štýle Open Claw, ale smerovaného cez zásady OmniRoute.",
       "cline": "Použite, keď konfigurujete kódovacích agentov v editoroch a chcete riadiť nastavenie s modelmi OmniRoute.",
-      "kilo": "Použite, keď váš pracovný postup závisí od príkazov Kilo Code a rýchlych iteračných úprav.",
       "cursor": "Použite pri kódovaní v Cursore a potrebujete vlastné modely kompatibilné s OpenAI cez OmniRoute.",
       "continue": "Použite pri spustení Continue in IDE a potrebujete prenosnú konfiguráciu poskytovateľa založenú na JSON.",
       "opencode": "Použite, ak uprednostňujete spúšťanie natívneho agenta a skriptovanú automatizáciu cez OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Factory Droid AI Assistant",
       "openclaw": "Otvorte asistenta Claw AI",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "Kilo Code AI Assistant CLI",
       "cursor": "Editor kódu AI kurzora",
       "continue": "Pokračovať v Asistentovi AI",
       "opencode": "OpenCode AI coding agent (Terminal)",

@@ -288,7 +288,6 @@ test("OAuth test config covers all expected providers", () => {
     "qwen",
     "cursor",
     "kimi-coding",
-    "kilocode",
     "cline",
     "kiro",
   ];
@@ -305,7 +304,6 @@ test("OAuth test config covers all expected providers", () => {
     "qwen",
     "cursor",
     "kimi-coding",
-    "kilocode",
     "cline",
     "kiro",
   ];
@@ -329,10 +327,10 @@ test("Refreshable OAuth providers are correctly identified", () => {
     "cline",
     "kiro",
   ];
-  const nonRefreshable = ["claude", "github", "cursor", "kilocode"];
+  const nonRefreshable = ["claude", "github", "cursor"];
 
   // Verify these two sets are mutually exclusive and cover all providers
   const allProviders = [...refreshable, ...nonRefreshable];
-  assert.equal(allProviders.length, 12);
-  assert.equal(new Set(allProviders).size, 12);
+  assert.equal(allProviders.length, 11);
+  assert.equal(new Set(allProviders).size, 11);
 });

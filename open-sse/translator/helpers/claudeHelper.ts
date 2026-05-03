@@ -2,11 +2,11 @@
 import { DEFAULT_THINKING_CLAUDE_SIGNATURE } from "../../config/defaultThinkingSignature.ts";
 
 // Check if message has valid non-empty content
-export function hasValidContent(msg) {
+export function hasValidContent(msg: any): boolean {
   if (typeof msg.content === "string" && msg.content.trim()) return true;
   if (Array.isArray(msg.content)) {
     return msg.content.some(
-      (block) =>
+      (block: any) =>
         (block.type === "text" && block.text?.trim()) ||
         block.type === "tool_use" ||
         block.type === "tool_result"
@@ -18,16 +18,16 @@ export function hasValidContent(msg) {
 // Fix tool_use/tool_result ordering for Claude API
 // 1. Assistant message with tool_use: remove text AFTER tool_use (Claude doesn't allow)
 // 2. Merge consecutive same-role messages
-export function fixToolUseOrdering(messages) {
+export function fixToolUseOrdering(messages: any[]): any[] {
   if (messages.length <= 1) return messages;
 
   // Pass 1: Fix assistant messages with tool_use - remove text after tool_use
   for (const msg of messages) {
     if (msg.role === "assistant" && Array.isArray(msg.content)) {
-      const hasToolUse = msg.content.some((b) => b.type === "tool_use");
+      const hasToolUse = msg.content.some((b: any) => b.type === "tool_use");
       if (hasToolUse) {
         // Keep only: thinking blocks + tool_use blocks (remove text blocks after tool_use)
-        const newContent = [];
+        const newContent: any[] = [];
         let foundToolUse = false;
 
         for (const block of msg.content) {
@@ -49,7 +49,7 @@ export function fixToolUseOrdering(messages) {
   }
 
   // Pass 2: Merge consecutive same-role messages
-  const merged = [];
+  const merged: any[] = [];
 
   for (const msg of messages) {
     const last = merged[merged.length - 1];
@@ -65,12 +65,12 @@ export function fixToolUseOrdering(messages) {
 
       // Put tool_result first, then other content
       const toolResults = [
-        ...lastContent.filter((b) => b.type === "tool_result"),
-        ...msgContent.filter((b) => b.type === "tool_result"),
+        ...lastContent.filter((b: any) => b.type === "tool_result"),
+        ...msgContent.filter((b: any) => b.type === "tool_result"),
       ];
       const otherContent = [
-        ...lastContent.filter((b) => b.type !== "tool_result"),
-        ...msgContent.filter((b) => b.type !== "tool_result"),
+        ...lastContent.filter((b: any) => b.type !== "tool_result"),
+        ...msgContent.filter((b: any) => b.type !== "tool_result"),
       ];
 
       last.content = [...toolResults, ...otherContent];
@@ -79,14 +79,14 @@ export function fixToolUseOrdering(messages) {
       const content = Array.isArray(msg.content)
         ? msg.content
         : [{ type: "text", text: msg.content }];
-      merged.push({ role: msg.role, content: [...content] });
+      merged.push({ ...msg, content });
     }
   }
 
   return merged;
 }
 
-function ensureMessageContentArray(msg) {
+function ensureMessageContentArray(msg: any): any[] {
   if (Array.isArray(msg?.content)) return msg.content;
   if (typeof msg?.content === "string" && msg.content.trim()) {
     msg.content = [{ type: "text", text: msg.content }];
@@ -95,7 +95,7 @@ function ensureMessageContentArray(msg) {
   return [];
 }
 
-function markMessageCacheControl(msg, ttl) {
+function markMessageCacheControl(msg: any, ttl?: string): boolean {
   const content = ensureMessageContentArray(msg);
   if (content.length === 0) return false;
   const lastIndex = content.length - 1;

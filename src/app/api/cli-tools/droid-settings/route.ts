@@ -13,16 +13,18 @@ import { saveCliToolLastConfigured, deleteCliToolLastConfigured } from "@/lib/db
 import { cliModelConfigSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { getApiKeyById } from "@/lib/localDb";
+import { readSecretsFile, writeSecretsFile } from "@/lib/secretsFileManager";
 
 const getDroidSettingsPath = () => getCliPrimaryConfigPath("droid");
 const getDroidDir = () => path.dirname(getDroidSettingsPath());
 
-// Read current settings.json
+const DROID_SENSITIVE_KEYS = ["apiKey", "api_key", "token", "secret"];
+
+// Read current settings.json (decrypts sensitive fields transparently)
 const readSettings = async () => {
   try {
     const settingsPath = getDroidSettingsPath();
-    const content = await fs.readFile(settingsPath, "utf-8");
-    return JSON.parse(content);
+    return await readSecretsFile(settingsPath, DROID_SENSITIVE_KEYS);
   } catch (error: any) {
     if (error.code === "ENOENT") return null;
     throw error;
@@ -127,11 +129,11 @@ export async function POST(request: Request) {
     // Backup current settings before modifying
     await createBackup("droid", settingsPath);
 
-    // Read existing settings or create new
+    // Read existing settings or create new (decrypts sensitive fields)
     let settings: Record<string, any> = {};
     try {
-      const existingSettings = await fs.readFile(settingsPath, "utf-8");
-      settings = JSON.parse(existingSettings);
+      const decrypted = await readSecretsFile(settingsPath, DROID_SENSITIVE_KEYS);
+      if (decrypted) settings = decrypted;
     } catch {
       /* No existing settings */
     }
@@ -162,8 +164,8 @@ export async function POST(request: Request) {
 
     settings.customModels.unshift(customModel);
 
-    // Write settings
-    await fs.writeFile(settingsPath, JSON.stringify(settings, null, 2));
+    // Write settings (encrypts sensitive fields)
+    await writeSecretsFile(settingsPath, settings, DROID_SENSITIVE_KEYS);
 
     // Persist last-configured timestamp
     try {
@@ -196,11 +198,11 @@ export async function DELETE() {
     // Backup current settings before resetting
     await createBackup("droid", settingsPath);
 
-    // Read existing settings
+    // Read existing settings (decrypts sensitive fields)
     let settings: Record<string, any> = {};
     try {
-      const existingSettings = await fs.readFile(settingsPath, "utf-8");
-      settings = JSON.parse(existingSettings);
+      const decrypted = await readSecretsFile(settingsPath, DROID_SENSITIVE_KEYS);
+      if (decrypted) settings = decrypted;
     } catch (error: any) {
       if (error.code === "ENOENT") {
         return NextResponse.json({
@@ -221,8 +223,8 @@ export async function DELETE() {
       }
     }
 
-    // Write updated settings
-    await fs.writeFile(settingsPath, JSON.stringify(settings, null, 2));
+    // Write updated settings (encrypts sensitive fields)
+    await writeSecretsFile(settingsPath, settings, DROID_SENSITIVE_KEYS);
 
     // Clear last-configured timestamp
     try {

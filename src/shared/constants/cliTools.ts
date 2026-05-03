@@ -138,16 +138,6 @@ export const CLI_TOOLS = {
     configType: "custom",
     defaultCommand: "cline",
   },
-  kilo: {
-    id: "kilo",
-    name: "Kilo Code",
-    image: "/providers/kilocode.png",
-    color: "#FF6B6B",
-    description: "Kilo Code AI Assistant CLI",
-    docsUrl: "/docs?section=cli-tools&tool=kilocode",
-    configType: "custom",
-    defaultCommand: "kilocode",
-  },
   continue: {
     id: "continue",
     name: "Continue",

@@ -928,6 +928,95 @@ export const cacheFlushTool: McpToolDefinition<typeof cacheFlushInput, typeof ca
   sourceEndpoints: ["/api/cache"],
 };
 
+// ============ Delegate Tools (Phase 3: Agent Orchestration) ============
+
+// --- Tool: omniroute_delegate_task ---
+export const delegateTaskInput = z.object({
+  task: z
+    .string()
+    .min(1, "Task description is required")
+    .describe("The task to delegate to a sub-agent/gateway"),
+  context: z
+    .string()
+    .optional()
+    .describe("Additional context (e.g., open file content, project info)"),
+  preferredGateway: z
+    .enum(["ollama", "omniroute", "openrouter"])
+    .optional()
+    .describe("Override automatic gateway selection with a specific gateway"),
+  maxCost: z.number().optional().describe("Maximum cost in USD for this delegated task"),
+  timeout: z
+    .number()
+    .optional()
+    .default(30000)
+    .describe("Timeout in milliseconds (default: 30000, reasoning tasks auto-extend to 60000)"),
+});
+
+export const delegateTaskOutput = z.object({
+  result: z.string(),
+  gateway: z.string(),
+  model: z.string(),
+  cost: z.number(),
+  latencyMs: z.number(),
+  tokensUsed: z.object({
+    prompt: z.number(),
+    completion: z.number(),
+  }),
+  fallbacksUsed: z.number(),
+  intentDetected: z.enum(["code", "reasoning", "simple", "medium"]),
+});
+
+export const delegateTaskTool: McpToolDefinition<
+  typeof delegateTaskInput,
+  typeof delegateTaskOutput
+> = {
+  name: "omniroute_delegate_task",
+  description:
+    "Delegates a task to the most cost-efficient gateway available. Automatically classifies intent (code/reasoning/simple/medium), discovers available gateways (Ollama/OmniRoute/OpenRouter), and executes with automatic fallback chain. Prioritizes zero-cost local models first.",
+  inputSchema: delegateTaskInput,
+  outputSchema: delegateTaskOutput,
+  scopes: ["execute:delegate"],
+  auditLevel: "full",
+  phase: 2,
+  sourceEndpoints: ["/v1/chat/completions", "/api/generate"],
+};
+
+// --- Tool: omniroute_discover_gateways ---
+export const discoverGatewaysInput = z.object({}).describe("No parameters required");
+
+export const discoverGatewaysOutput = z.object({
+  gateways: z.array(
+    z.object({
+      name: z.string(),
+      available: z.boolean(),
+      latencyMs: z.number(),
+      costTier: z.enum(["free", "cheap", "standard", "premium"]),
+      capabilities: z.array(z.string()),
+      models: z.record(z.string(), z.string()).optional(),
+    })
+  ),
+  summary: z.object({
+    total: z.number(),
+    available: z.number(),
+    cheapestAvailable: z.string(),
+  }),
+});
+
+export const discoverGatewaysTool: McpToolDefinition<
+  typeof discoverGatewaysInput,
+  typeof discoverGatewaysOutput
+> = {
+  name: "omniroute_discover_gateways",
+  description:
+    "Discovers all available AI gateways in the user's environment. Checks health of Ollama (local), OmniRoute (gateway), and OpenRouter (cloud). Returns availability, latency, cost tier, and supported models for each.",
+  inputSchema: discoverGatewaysInput,
+  outputSchema: discoverGatewaysOutput,
+  scopes: ["read:health"],
+  auditLevel: "basic",
+  phase: 2,
+  sourceEndpoints: [],
+};
+
 // ============ Tool Registry ============
 
 /** All MCP tool definitions, ordered by phase then name */
@@ -953,6 +1042,8 @@ export const MCP_TOOLS = [
   syncPricingTool,
   cacheStatsTool,
   cacheFlushTool,
+  delegateTaskTool,
+  discoverGatewaysTool,
 ] as const;
 
 /** Essential tools only (Phase 1) */

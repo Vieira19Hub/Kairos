@@ -274,13 +274,11 @@ function buildClaudeCodeCompatibleMessages(messages: MessageLike[]) {
   const converted = messages
     .map((message) => convertClaudeCodeCompatibleMessage(message))
     .filter(
-      (
-        message
-      ): message is { role: "user" | "assistant"; content: Array<Record<string, unknown>> } =>
+      (message): message is { role: "user" | "assistant"; content: any[] } =>
         !!message && message.content.length > 0
     );
 
-  const merged: Array<{ role: "user" | "assistant"; content: Array<Record<string, unknown>> }> = [];
+  const merged: Array<{ role: "user" | "assistant"; content: any[] }> = [];
 
   for (const message of converted) {
     const last = merged[merged.length - 1];
@@ -410,7 +408,7 @@ function buildClaudeCodeCompatibleSystemBlocks({
   ];
 
   for (const systemBlock of customSystemBlocks) {
-    const preparedBlock = { ...systemBlock };
+    const preparedBlock: any = { ...systemBlock };
     if (!preserveCacheControl) {
       delete preparedBlock.cache_control;
     }
@@ -572,7 +570,7 @@ function normalizeClaudeMessageInput(messages: unknown) {
         content: normalizeClaudeContentInput(record.content),
       };
     })
-    .filter((message): message is Record<string, unknown> => !!message);
+    .filter((message): message is any => !!message);
 }
 
 function normalizeClaudeToolInput(tools: unknown) {

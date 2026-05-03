@@ -77,18 +77,7 @@ const CLI_TOOLS: Record<string, any> = {
       secrets: ".cline/data/secrets.json",
     },
   },
-  kilo: {
-    defaultCommand: "kilocode",
-    envBinKey: "CLI_KILO_BIN",
-    requiresBinary: true,
-    // kilocode renders an ASCII logo banner on startup which can take >4s
-    // on cold-start or low-resource environments (VPS, CI). Increase timeout
-    // to avoid false healthcheck_failed results.
-    healthcheckTimeoutMs: 15000,
-    paths: {
-      auth: ".local/share/kilo/auth.json",
-    },
-  },
+
   continue: {
     defaultCommand: null,
     envBinKey: "CLI_CONTINUE_BIN",
@@ -398,7 +387,7 @@ const getKnownToolPaths = (toolId: string): string[] => {
       ["cursor.cmd", "cursor"],
     ],
     cline: [["cline.cmd", "cline"]],
-    kilo: [["kilocode.cmd", "kilocode"]],
+
     opencode: [["opencode.cmd", "opencode"]],
     qoder: [["qodercli.exe", "qodercli"]],
   };

@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - 수동 구성",
     "openClawManualConfiguration": "오픈 클로 - 수동 구성",
     "clineManualConfiguration": "클라인 수동 구성",
-    "kiloManualConfiguration": "Kilo 코드 수동 구성",
     "whenToUseLabel": "언제 사용하나요?",
     "openToolDocs": "도구 문서 열기",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "빠른 코딩 및 명령 실행 루프에 초점을 맞춘 경량 터미널 에이전트가 필요할 때 사용하세요.",
       "openclaw": "Open Claw 스타일 코딩 에이전트를 원하지만 OmniRoute 정책을 통해 라우팅되는 경우에 사용합니다.",
       "cline": "편집기 내에서 코딩 에이전트를 구성하고 OmniRoute 모델을 사용하여 안내 설정을 원하는 경우 사용합니다.",
-      "kilo": "작업 흐름이 Kilo Code 명령과 빠른 반복 편집에 의존하는 경우에 사용하세요.",
       "cursor": "Cursor에서 코딩할 때 사용하고 OmniRoute를 통해 사용자 정의 OpenAI 호환 모델이 필요합니다.",
       "continue": "IDE에서 계속을 실행할 때 사용하고 이식 가능한 JSON 기반 공급자 구성이 필요합니다.",
       "opencode": "OpenCode를 통해 터미널 기반 에이전트 실행 및 스크립트 자동화를 선호할 때 사용하세요.",
@@ -648,7 +646,6 @@
       "droid": "팩토리 드로이드 AI 어시스턴트",
       "openclaw": "Claw AI 도우미 열기",
       "cline": "Cline AI 코딩 어시스턴트 CLI",
-      "kilo": "킬로코드 AI 어시스턴트 CLI",
       "cursor": "커서 AI 코드 편집기",
       "continue": "AI 어시스턴트 계속하기",
       "opencode": "OpenCode AI coding agent (Terminal)",

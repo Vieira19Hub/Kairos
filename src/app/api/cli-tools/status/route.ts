@@ -33,8 +33,6 @@ async function checkToolConfigStatus(toolId: string): Promise<string> {
       case "droid":
       case "openclaw":
       case "cline":
-      case "kilo":
-        // Generic check: look for OmniRoute-specific markers in the config
         const configStr = JSON.stringify(config).toLowerCase();
         return configStr.includes("omniroute") ||
           configStr.includes("sk_omniroute") ||
@@ -94,7 +92,7 @@ export async function GET() {
     );
 
     // Check config status for installed+runnable tools via direct file reads
-    const settingsTools = ["claude", "codex", "droid", "openclaw", "cline", "kilo"];
+    const settingsTools = ["claude", "codex", "droid", "openclaw", "cline"];
 
     await Promise.all(
       settingsTools.map(async (toolId) => {

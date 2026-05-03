@@ -14,7 +14,6 @@ import {
   DroidToolCard,
   OpenClawToolCard,
   ClineToolCard,
-  KiloToolCard,
   DefaultToolCard,
   AntigravityToolCard,
   CopilotToolCard,
@@ -296,16 +295,7 @@ export default function CLIToolsPageClient({ machineId }) {
             cloudEnabled={cloudEnabled}
           />
         );
-      case "kilo":
-        return (
-          <KiloToolCard
-            key={toolId}
-            {...commonProps}
-            activeProviders={getActiveProviders()}
-            hasActiveProviders={hasActiveProviders}
-            cloudEnabled={cloudEnabled}
-          />
-        );
+
       case "copilot":
         return (
           <CopilotToolCard

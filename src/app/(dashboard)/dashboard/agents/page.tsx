@@ -36,8 +36,6 @@ const AGENT_ICON_MAP: Record<string, string> = {
   opencode: "opencode",
   openclaw: "openclaw",
   cline: "cline",
-  kilocode: "kilocode",
-  kilo: "kilocode",
   cursor: "cursor",
   antigravity: "antigravity",
   droid: "droid",

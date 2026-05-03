@@ -147,7 +147,7 @@ async function resolveAccountName(connectionId: string | null | undefined) {
     const connections = await getProviderConnections();
     const conn = connections.find((item) => item.id === connectionId);
     if (conn) {
-      account = conn.name || conn.email || account;
+      account = (conn.name as string) || (conn.email as string) || account;
     }
   } catch {
     // Best-effort lookup only.

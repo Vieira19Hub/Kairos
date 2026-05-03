@@ -146,8 +146,7 @@ const KNOWN_PNGS = new Set([
   "groq",
   "iflow",
   "ironclaw",
-  "kilo-gateway",
-  "kilocode",
+
   "kimi-coding-apikey",
   "kimi-coding",
   "kimi",

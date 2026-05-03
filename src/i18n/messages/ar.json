@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - التكوين اليدوي",
     "openClawManualConfiguration": "فتح المخلب - التكوين اليدوي",
     "clineManualConfiguration": "التكوين اليدوي لكلين",
-    "kiloManualConfiguration": "التكوين اليدوي للكيلو كود",
     "whenToUseLabel": "متى تستخدم",
     "openToolDocs": "افتح مستندات الأداة",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "استخدمه عندما تحتاج إلى وكيل طرفي خفيف الوزن يركز على الترميز السريع وحلقات تنفيذ الأوامر.",
       "openclaw": "استخدمه عندما تريد وكيل ترميز نمط Open Claw ولكن يتم توجيهه من خلال سياسات OmniRoute.",
       "cline": "يُستخدم عندما تقوم بتكوين وكلاء الترميز داخل المحررين وتريد إعدادًا موجهًا باستخدام نماذج OmniRoute.",
-      "kilo": "يُستخدم عندما يعتمد سير عملك على أوامر Kilo Code والتحريرات المتكررة السريعة.",
       "cursor": "استخدمه عند البرمجة في Cursor وتحتاج إلى نماذج مخصصة متوافقة مع OpenAI من خلال OmniRoute.",
       "continue": "استخدمه عند تشغيل متابعة في IDEs وتحتاج إلى تكوين موفر محمول يستند إلى JSON.",
       "opencode": "استخدمه عندما تفضل تشغيل الوكيل الأصلي للمحطة والأتمتة النصية عبر OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "مساعد مصنع الروبوت AI",
       "openclaw": "افتح مساعد Claw AI",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "كيلو كود AI مساعد CLI",
       "cursor": "محرر كود المؤشر AI",
       "continue": "تابع مساعد الذكاء الاصطناعي",
       "opencode": "OpenCode AI coding agent (Terminal)",

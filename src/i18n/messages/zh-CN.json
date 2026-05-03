@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - 手动配置",
     "openClawManualConfiguration": "OpenClaw - 手动配置",
     "clineManualConfiguration": "Cline - 手动配置",
-    "kiloManualConfiguration": "Kilo - 手动配置",
     "whenToUseLabel": "何时使用",
     "openToolDocs": "打开工具文档",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "当您需要专注于快速编码和命令执行循环的轻量级终端代理时使用。",
       "openclaw": "当您需要 Open Claw 风格的编码代理但通过 OmniRoute 策略进行路由时使用。",
       "cline": "当您在编辑器内配置编码代理并希望使用 OmniRoute 模型进行引导设置时使用。",
-      "kilo": "当您的工作流程依赖于 Kilo Code 命令和快速迭代编辑时使用。",
       "cursor": "在 Cursor 中编码并且需要通过 OmniRoute 自定义 OpenAI 兼容模型时使用。",
       "continue": "在 IDE 中运行“Continue”并且需要可移植的基于 JSON 的提供程序配置时使用。",
       "opencode": "当您更喜欢通过 OpenCode 进行终端本机代理运行和脚本自动化时使用。",
@@ -648,7 +646,6 @@
       "droid": "Factory Droid AI 助手",
       "openclaw": "OpenClaw AI 助手",
       "cline": "Cline AI 编码助手 CLI",
-      "kilo": "Kilo Code AI 助手 CLI",
       "cursor": "Cursor AI 代码编辑器",
       "continue": "继续AI助手",
       "opencode": "OpenCode AI 编码智能体（终端）",

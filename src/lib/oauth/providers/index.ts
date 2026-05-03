@@ -20,7 +20,7 @@ import { kimiCoding } from "./kimi-coding";
 import { github } from "./github";
 import { kiro } from "./kiro";
 import { cursor } from "./cursor";
-import { kilocode } from "./kilocode";
+
 import { cline } from "./cline";
 
 export const PROVIDERS = {
@@ -34,7 +34,7 @@ export const PROVIDERS = {
   github,
   kiro,
   cursor,
-  kilocode,
+
   cline,
 };
 

@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - Cấu hình thủ công",
     "openClawManualConfiguration": "Open Claw - Cấu hình thủ công",
     "clineManualConfiguration": "Cấu hình thủ công Cline",
-    "kiloManualConfiguration": "Cấu hình thủ công mã Kilo",
     "whenToUseLabel": "Khi nào nên sử dụng",
     "openToolDocs": "Mở tài liệu công cụ",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Sử dụng khi bạn cần một tác nhân đầu cuối nhẹ tập trung vào các vòng lặp thực thi lệnh và mã hóa nhanh.",
       "openclaw": "Sử dụng khi bạn muốn một tác nhân mã hóa kiểu Open Claw nhưng được định tuyến thông qua các chính sách OmniRoute.",
       "cline": "Sử dụng khi bạn định cấu hình các tác nhân mã hóa bên trong trình chỉnh sửa và muốn thiết lập có hướng dẫn với các mô hình OmniRoute.",
-      "kilo": "Sử dụng khi quy trình làm việc của bạn phụ thuộc vào các lệnh Kilo Code và các chỉnh sửa lặp lại nhanh chóng.",
       "cursor": "Sử dụng khi mã hóa bằng Con trỏ và bạn cần các mô hình tương thích với OpenAI tùy chỉnh thông qua OmniRoute.",
       "continue": "Sử dụng khi chạy Tiếp tục trong IDE và bạn cần cấu hình nhà cung cấp dựa trên JSON di động.",
       "opencode": "Sử dụng khi bạn thích chạy tác nhân gốc trên thiết bị đầu cuối và tự động hóa theo kịch bản thông qua OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Trợ lý AI Droid của nhà máy",
       "openclaw": "Trợ lý AI móng vuốt mở",
       "cline": "Trợ lý mã hóa Cline AI CLI",
-      "kilo": "Trợ lý AI Kilo Code CLI",
       "cursor": "Trình chỉnh sửa mã AI con trỏ",
       "continue": "Tiếp tục Trợ lý AI",
       "opencode": "OpenCode AI coding agent (Terminal)",

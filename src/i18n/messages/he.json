@@ -624,7 +624,6 @@
     "droidManualConfiguration": "מפעל דרואיד - תצורה ידנית",
     "openClawManualConfiguration": "פתח טופר - תצורה ידנית",
     "clineManualConfiguration": "תצורה ידנית של Cline",
-    "kiloManualConfiguration": "תצורה ידנית של קילו קוד",
     "whenToUseLabel": "מתי להשתמש",
     "openToolDocs": "פתח את מסמכי הכלים",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "השתמש כאשר אתה צריך סוכן מסוף קל משקל המתמקד בלולאות קידוד מהיר וביצוע פקודות.",
       "openclaw": "השתמש כאשר אתה רוצה סוכן קידוד בסגנון Open Claw אך מנותב דרך מדיניות OmniRoute.",
       "cline": "השתמש כאשר אתה מגדיר סוכני קידוד בתוך עורכים ורוצה הגדרה מודרכת עם דגמי OmniRoute.",
-      "kilo": "השתמש כאשר זרימת העבודה שלך תלויה בפקודות Kilo Code ועריכות איטרטיביות מהירות.",
       "cursor": "השתמש בעת קידוד בסמן ואתה צריך מודלים מותאמים אישית תואמי OpenAI דרך OmniRoute.",
       "continue": "השתמש בעת הפעלת Continue ב-IDEs ואתה זקוק לתצורת ספק ניידת מבוססת JSON.",
       "opencode": "השתמש כאשר אתה מעדיף ריצות סוכנים מקוריים ומאוטומציה של סקריפטים באמצעות OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "מפעל Droid AI Assistant",
       "openclaw": "פתח את Claw AI Assistant",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "קילו קוד AI עוזר CLI",
       "cursor": "עורך קוד AI של הסמן",
       "continue": "המשך עוזר AI",
       "opencode": "OpenCode AI coding agent (Terminal)",

@@ -34,6 +34,8 @@ import {
   explainRouteInput,
   getSessionSnapshotInput,
   syncPricingInput,
+  delegateTaskInput,
+  discoverGatewaysInput,
 } from "./schemas/tools.ts";
 import { startMcpHeartbeat } from "./runtimeHeartbeat.ts";
 
@@ -56,6 +58,7 @@ import {
   handleGetSessionSnapshot,
   handleSyncPricing,
 } from "./tools/advancedTools.ts";
+import { handleDelegateTask, handleDiscoverGateways } from "./tools/delegateTools.ts";
 import { memoryTools } from "./tools/memoryTools.ts";
 import { skillTools } from "./tools/skillTools.ts";
 import { normalizeQuotaResponse } from "../../src/shared/contracts/quota.ts";
@@ -816,6 +819,33 @@ export function createMcpServer(): McpServer {
       })
     );
   });
+
+  // ── Delegate Tools (Agent Orchestration) ──────────────────────────────
+
+  server.registerTool(
+    "omniroute_delegate_task",
+    {
+      description:
+        "Delegates a task to the most cost-efficient gateway available. Classifies intent, discovers gateways (Ollama/OmniRoute/OpenRouter), and executes with automatic fallback chain. Prioritizes zero-cost local models.",
+      inputSchema: delegateTaskInput,
+    },
+    withScopeEnforcement("omniroute_delegate_task", (args) =>
+      handleDelegateTask(delegateTaskInput.parse(args))
+    )
+  );
+
+  server.registerTool(
+    "omniroute_discover_gateways",
+    {
+      description:
+        "Discovers all available AI gateways in the environment. Checks Ollama, OmniRoute, and OpenRouter health, latency, and cost tiers.",
+      inputSchema: discoverGatewaysInput,
+    },
+    withScopeEnforcement("omniroute_discover_gateways", async (args) => {
+      discoverGatewaysInput.parse(args ?? {});
+      return handleDiscoverGateways();
+    })
+  );
 
   return server;
 }

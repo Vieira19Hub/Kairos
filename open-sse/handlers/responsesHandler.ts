@@ -32,7 +32,7 @@ export async function handleResponsesCore({
   connectionId,
 }) {
   // Convert Responses API format to Chat Completions format
-  const convertedBody = convertResponsesApiFormat(body);
+  const convertedBody = convertResponsesApiFormat(body) as Record<string, unknown>;
 
   // Ensure stream is enabled
   convertedBody.stream = true;

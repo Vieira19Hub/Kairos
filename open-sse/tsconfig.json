@@ -10,8 +10,7 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "strict": false,
-    "jsx": "react-jsx",
-    "lib": ["dom", "esnext"],
+    "lib": ["esnext", "dom", "dom.iterable"],
     "baseUrl": "..",
     "paths": {
       "@/*": ["./src/*"],

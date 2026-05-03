@@ -10,10 +10,22 @@ import { saveCliToolLastConfigured, deleteCliToolLastConfigured } from "@/lib/db
 import { cliModelConfigSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { getApiKeyById } from "@/lib/localDb";
+import { readSecretsFile, writeSecretsFile } from "@/lib/secretsFileManager";
 
 const CLINE_DATA_DIR = path.join(os.homedir(), ".cline", "data");
 const GLOBAL_STATE_PATH = path.join(CLINE_DATA_DIR, "globalState.json");
 const SECRETS_PATH = path.join(CLINE_DATA_DIR, "secrets.json");
+
+const CLINE_SENSITIVE_KEYS = [
+  "apiKey",
+  "openAiApiKey",
+  "anthropicApiKey",
+  "geminiApiKey",
+  "awsAccessKey",
+  "awsSecretKey",
+  "token",
+  "secret",
+];
 
 // Read globalState.json
 const readGlobalState = async () => {
@@ -26,15 +38,9 @@ const readGlobalState = async () => {
   }
 };
 
-// Read secrets.json
+// Read secrets.json (decrypts sensitive fields transparently)
 const readSecrets = async () => {
-  try {
-    const content = await fs.readFile(SECRETS_PATH, "utf-8");
-    return JSON.parse(content);
-  } catch (error: any) {
-    if (error.code === "ENOENT") return {};
-    throw error;
-  }
+  return readSecretsFile(SECRETS_PATH, CLINE_SENSITIVE_KEYS) as Promise<Record<string, unknown>>;
 };
 
 // Check if OmniRoute is configured as OpenAI-compatible provider
@@ -168,7 +174,7 @@ export async function POST(request: Request) {
     // Write globalState
     await fs.writeFile(GLOBAL_STATE_PATH, JSON.stringify(globalState, null, 2));
 
-    // Write API key to secrets
+    // Write API key to secrets (encrypted)
     let secrets: Record<string, any> = {};
     try {
       const existing = await fs.readFile(SECRETS_PATH, "utf-8");
@@ -179,7 +185,7 @@ export async function POST(request: Request) {
 
     secrets.openAiApiKey = apiKey || "sk_omniroute";
 
-    await fs.writeFile(SECRETS_PATH, JSON.stringify(secrets, null, 2));
+    await writeSecretsFile(SECRETS_PATH, secrets, CLINE_SENSITIVE_KEYS);
 
     // Persist last-configured timestamp
     try {
@@ -245,7 +251,7 @@ export async function DELETE() {
     }
 
     delete secrets.openAiApiKey;
-    await fs.writeFile(SECRETS_PATH, JSON.stringify(secrets, null, 2));
+    await writeSecretsFile(SECRETS_PATH, secrets, CLINE_SENSITIVE_KEYS);
 
     // Clear last-configured timestamp
     try {

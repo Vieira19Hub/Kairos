@@ -8,7 +8,6 @@ import { CLI_TOOLS } from "./cliTools";
  * - keep legacy-compatible IDs that are still used by existing setups
  */
 const TOOL_ID_TO_PROVIDER_ID: Record<string, string> = {
-  kilo: "kilocode",
   copilot: "github",
 };
 

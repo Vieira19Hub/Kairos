@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - Handmatige configuratie",
     "openClawManualConfiguration": "Open Claw - Handmatige configuratie",
     "clineManualConfiguration": "Cline handmatige configuratie",
-    "kiloManualConfiguration": "Kilocode handmatige configuratie",
     "whenToUseLabel": "Wanneer te gebruiken",
     "openToolDocs": "Gereedschapsdocumentatie openen",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Gebruik deze wanneer u een lichtgewicht terminalagent nodig heeft die zich richt op snelle codering en opdrachtuitvoeringslussen.",
       "openclaw": "Gebruik dit wanneer u een codeeragent in Open Claw-stijl wilt, maar gerouteerd via OmniRoute-beleid.",
       "cline": "Gebruik deze optie wanneer u codeeragenten in editors configureert en begeleide installatie wilt met OmniRoute-modellen.",
-      "kilo": "Gebruik dit wanneer uw workflow afhankelijk is van Kilo Code-opdrachten en snelle iteratieve bewerkingen.",
       "cursor": "Gebruik dit bij het coderen in Cursor en u hebt aangepaste OpenAI-compatibele modellen nodig via OmniRoute.",
       "continue": "Gebruik dit wanneer u Doorgaan in IDE's uitvoert en u een draagbare, op JSON gebaseerde providerconfiguratie nodig hebt.",
       "opencode": "Gebruik dit wanneer u de voorkeur geeft aan terminal-native agentruns en scriptautomatisering via OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Factory Droid AI-assistent",
       "openclaw": "Open Claw AI-assistent",
       "cline": "Cline AI Coderingsassistent CLI",
-      "kilo": "Kilocode AI Assistent CLI",
       "cursor": "Cursor AI-code-editor",
       "continue": "Ga door met AI-assistent",
       "opencode": "OpenCode AI coding agent (Terminal)",

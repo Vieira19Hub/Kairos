@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Tehdasdroidi - manuaalinen konfigurointi",
     "openClawManualConfiguration": "Open Claw - Manuaalinen konfigurointi",
     "clineManualConfiguration": "Cline Manuaalinen konfigurointi",
-    "kiloManualConfiguration": "Kilo Code Manuaalinen konfigurointi",
     "whenToUseLabel": "Milloin käyttää",
     "openToolDocs": "Avaa työkaludokumentit",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Käytä, kun tarvitset kevyen pääteagentin, joka keskittyy nopeaan koodaukseen ja komentojen suoritussilmukoihin.",
       "openclaw": "Käytä, kun haluat Open Claw -tyyppisen koodausagentin, mutta reititetyn OmniRoute-käytäntöjen kautta.",
       "cline": "Käytä, kun määrität koodausagentteja editorien sisällä ja haluat ohjatun asennuksen OmniRoute-malleilla.",
-      "kilo": "Käytä, kun työnkulkusi riippuu Kilo Code -komennoista ja nopeista iteratiivisista muokkauksista.",
       "cursor": "Käytä koodattaessa Cursorissa ja tarvitset mukautettuja OpenAI-yhteensopivia malleja OmniRouten kautta.",
       "continue": "Käytä, kun käytät Continuea IDE:issä ja tarvitset kannettavan JSON-pohjaisen palveluntarjoajan määrityksen.",
       "opencode": "Käytä, kun haluat käyttää päätealustaisia ​​agentteja ja komentosarjottua automaatiota OpenCoden kautta.",
@@ -648,7 +646,6 @@
       "droid": "Tehdas Droid AI Assistant",
       "openclaw": "Avaa Claw AI Assistant",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "Kilo Code AI Assistant CLI",
       "cursor": "Cursor AI Code Editor",
       "continue": "Jatka AI Assistantia",
       "opencode": "OpenCode AI coding agent (Terminal)",

@@ -28,22 +28,22 @@ type GeminiPart = Record<string, unknown>;
 type GeminiContent = { role: string; parts: GeminiPart[] };
 
 type GeminiGenerationConfig = {
-  temperature?: unknown;
-  topP?: unknown;
-  topK?: unknown;
-  maxOutputTokens?: unknown;
+  temperature?: number;
+  topP?: number;
+  topK?: number;
+  maxOutputTokens?: number;
   thinkingConfig?: {
     thinkingBudget: number;
     includeThoughts: boolean;
   };
   responseMimeType?: string;
-  responseSchema?: unknown;
+  responseSchema?: Record<string, unknown>;
 };
 
 type GeminiFunctionDeclaration = {
   name: string;
   description: string;
-  parameters: unknown;
+  parameters: Record<string, unknown>;
 };
 
 type GeminiRequest = {
@@ -65,8 +65,8 @@ type CloudCodeEnvelope = {
   request: {
     sessionId: string;
     contents: GeminiContent[];
-    systemInstruction?: GeminiContent;
     generationConfig: GeminiGenerationConfig;
+    systemInstruction?: GeminiContent;
     tools?: Array<{ functionDeclarations: GeminiFunctionDeclaration[] }>;
     safetySettings?: unknown;
     toolConfig?: {
@@ -75,7 +75,7 @@ type CloudCodeEnvelope = {
   };
 };
 
-function normalizeAntigravityToolName(name: unknown) {
+function normalizeAntigravityToolName(name: unknown): unknown {
   if (typeof name !== "string") return name;
   const trimmed = name.trim();
   if (!trimmed) return trimmed;
@@ -349,7 +349,7 @@ export function openaiToGeminiCLIRequest(model, body, stream) {
   // Clean schema for tools
   if (gemini.tools?.[0]?.functionDeclarations) {
     for (const fn of gemini.tools[0].functionDeclarations) {
-      fn.name = normalizeAntigravityToolName(fn.name);
+      fn.name = normalizeAntigravityToolName(fn.name) as string;
       if (fn.parameters) {
         const cleanedSchema = cleanJSONSchemaForAntigravity(fn.parameters);
         fn.parameters = cleanedSchema;
@@ -367,11 +367,13 @@ export function openaiToGeminiCLIRequest(model, body, stream) {
     for (const content of gemini.contents) {
       if (!Array.isArray(content.parts)) continue;
       for (const part of content.parts) {
-        if (part.functionCall?.name) {
-          part.functionCall.name = normalizeAntigravityToolName(part.functionCall.name);
+        const functionCall = part.functionCall as Record<string, unknown> | undefined;
+        if (functionCall?.name) {
+          functionCall.name = normalizeAntigravityToolName(functionCall.name) as string;
         }
-        if (part.functionResponse?.name) {
-          part.functionResponse.name = normalizeAntigravityToolName(part.functionResponse.name);
+        const functionResponse = part.functionResponse as Record<string, unknown> | undefined;
+        if (functionResponse?.name) {
+          functionResponse.name = normalizeAntigravityToolName(functionResponse.name) as string;
         }
       }
     }

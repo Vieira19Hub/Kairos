@@ -153,10 +153,10 @@ export function parseSSEToOpenAIResponse(rawSSE, fallbackModel) {
             existing.index = tc.index;
           }
           if (tc?.function?.name && !existing.function?.name) {
-            existing.function = existing.function || {};
+            existing.function = existing.function || { name: "", arguments: "" };
             existing.function.name = tc.function.name;
           }
-          existing.function = existing.function || {};
+          existing.function = existing.function || { name: "", arguments: "" };
           existing.function.arguments = `${existing.function.arguments || ""}${deltaArgs}`;
           accumulatedToolCalls.set(key, existing);
         }
@@ -223,13 +223,25 @@ export function parseSSEToClaudeResponse(rawSSE, fallbackModel) {
 
   if (payloads.length === 0) return null;
 
-  const blocks = new Map();
-  const usage = {};
+  type TextBlock = { type: "text"; index: number; text: string };
+  type ThinkingBlock = { type: "thinking"; index: number; thinking: string; signature?: string };
+  type ToolUseBlock = {
+    type: "tool_use";
+    index: number;
+    id: string;
+    name: string;
+    input: unknown;
+    inputJson: string;
+  };
+  type ContentBlock = TextBlock | ThinkingBlock | ToolUseBlock;
+
+  const blocks = new Map<number, ContentBlock>();
+  const usage: Record<string, unknown> = {};
   let messageId = "";
   let model = fallbackModel || "claude";
   let role = "assistant";
   let stopReason = "end_turn";
-  let stopSequence = null;
+  let stopSequence: string | null = null;
 
   const mergeUsage = (incoming) => {
     const usageRecord = toRecord(incoming);
@@ -306,7 +318,7 @@ export function parseSSEToClaudeResponse(rawSSE, fallbackModel) {
           existing && existing.type === "tool_use"
             ? existing
             : {
-                type: "tool_use",
+                type: "tool_use" as const,
                 index,
                 id: `toolu_${Date.now()}_${index}`,
                 name: "",
@@ -322,7 +334,7 @@ export function parseSSEToClaudeResponse(rawSSE, fallbackModel) {
         const thinking =
           existing && existing.type === "thinking"
             ? existing
-            : { type: "thinking", index, thinking: "", signature: undefined };
+            : { type: "thinking" as const, index, thinking: "", signature: undefined };
         thinking.thinking += toString(delta.thinking);
         blocks.set(index, thinking);
         continue;
@@ -332,7 +344,7 @@ export function parseSSEToClaudeResponse(rawSSE, fallbackModel) {
         existing && existing.type === "text"
           ? existing
           : {
-              type: "text",
+              type: "text" as const,
               index,
               text: "",
             };
@@ -355,7 +367,7 @@ export function parseSSEToClaudeResponse(rawSSE, fallbackModel) {
 
   const content = [...blocks.values()]
     .sort((a, b) => a.index - b.index)
-    .flatMap((block) => {
+    .flatMap((block: ContentBlock): unknown => {
       if (block.type === "text") {
         return block.text ? [{ type: "text", text: block.text }] : [];
       }

@@ -13,22 +13,24 @@ import { saveCliToolLastConfigured, deleteCliToolLastConfigured } from "@/lib/db
 import { cliSettingsEnvSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { getApiKeyById } from "@/lib/localDb";
+import { readSecretsFile, writeSecretsFile } from "@/lib/secretsFileManager";
 
 // Get claude settings path based on OS
 const getClaudeSettingsPath = () => getCliPrimaryConfigPath("claude");
 
-// Read current settings
+const CLAUDE_SENSITIVE_KEYS = [
+  "apiKey",
+  "api_key",
+  "token",
+  "secret",
+  "password",
+  "ANTHROPIC_AUTH_TOKEN",
+];
+
+// Read current settings (decrypts sensitive fields transparently)
 const readSettings = async () => {
-  try {
-    const settingsPath = getClaudeSettingsPath();
-    const content = await fs.readFile(settingsPath, "utf-8");
-    return JSON.parse(content);
-  } catch (error: any) {
-    if (error.code === "ENOENT") {
-      return null;
-    }
-    throw error;
-  }
+  const settingsPath = getClaudeSettingsPath();
+  return readSecretsFile(settingsPath, CLAUDE_SENSITIVE_KEYS);
 };
 
 // GET - Check claude CLI and read current settings
@@ -126,11 +128,11 @@ export async function POST(request: Request) {
     // Backup current settings before modifying
     await createBackup("claude", settingsPath);
 
-    // Read current settings
+    // Read current settings (decrypts sensitive fields)
     let currentSettings: Record<string, any> = {};
     try {
-      const content = await fs.readFile(settingsPath, "utf-8");
-      currentSettings = JSON.parse(content);
+      const decrypted = await readSecretsFile(settingsPath, CLAUDE_SENSITIVE_KEYS);
+      if (decrypted) currentSettings = decrypted;
     } catch (error: any) {
       if (error.code !== "ENOENT") {
         throw error;
@@ -153,8 +155,8 @@ export async function POST(request: Request) {
       },
     };
 
-    // Write new settings
-    await fs.writeFile(settingsPath, JSON.stringify(newSettings, null, 2));
+    // Write new settings (encrypts sensitive fields)
+    await writeSecretsFile(settingsPath, newSettings, CLAUDE_SENSITIVE_KEYS);
 
     // Persist last-configured timestamp
     try {
@@ -193,11 +195,11 @@ export async function DELETE() {
 
     const settingsPath = getClaudeSettingsPath();
 
-    // Read current settings
+    // Read current settings (decrypts sensitive fields)
     let currentSettings: Record<string, any> = {};
     try {
-      const content = await fs.readFile(settingsPath, "utf-8");
-      currentSettings = JSON.parse(content);
+      const decrypted = await readSecretsFile(settingsPath, CLAUDE_SENSITIVE_KEYS);
+      if (decrypted) currentSettings = decrypted;
     } catch (error: any) {
       if (error.code === "ENOENT") {
         return NextResponse.json({
@@ -223,8 +225,8 @@ export async function DELETE() {
       }
     }
 
-    // Write updated settings
-    await fs.writeFile(settingsPath, JSON.stringify(currentSettings, null, 2));
+    // Write updated settings (encrypts sensitive fields)
+    await writeSecretsFile(settingsPath, currentSettings, CLAUDE_SENSITIVE_KEYS);
 
     // Clear last-configured timestamp
     try {

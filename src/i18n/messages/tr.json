@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - Manuel Yapılandırma",
     "openClawManualConfiguration": "Open Claw - Manuel Yapılandırma",
     "clineManualConfiguration": "Cline Manuel Yapılandırma",
-    "kiloManualConfiguration": "Kilo Code Manuel Yapılandırma",
     "whenToUseLabel": "Ne zaman kullanılmalı",
     "openToolDocs": "Araç belgelerini aç",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Hızlı kodlama ve komut yürütme döngülerine odaklanan hafif bir terminal ajanına ihtiyaç duyduğunuzda kullanın.",
       "openclaw": "Open Claw tarzı bir kodlama ajanı istiyor ve bunu OmniRoute ilkeleri üzerinden yönlendirmek istiyorsanız kullanın.",
       "cline": "Editör içinde kodlama ajanları yapılandırıyor ve OmniRoute modelleriyle rehberli kurulum istiyorsanız kullanın.",
-      "kilo": "İş akışınız Kilo Code komutlarına ve hızlı, yinelemeli düzenlemelere dayanıyorsa kullanın.",
       "cursor": "Cursor'da kodlama yaparken OmniRoute üzerinden özel OpenAI uyumlu modellere ihtiyaç duyduğunuzda kullanın.",
       "continue": "IDE'lerde Continue çalıştırırken taşınabilir, JSON tabanlı sağlayıcı yapılandırmasına ihtiyaç duyduğunuzda kullanın.",
       "opencode": "Terminal yerel ajan çalıştırmaları ve OpenCode ile betik tabanlı otomasyon tercih ettiğinizde kullanın.",
@@ -648,7 +646,6 @@
       "droid": "Factory Droid AI Asistanı",
       "openclaw": "Open Claw AI Asistanı",
       "cline": "Cline AI Kodlama Asistanı CLI",
-      "kilo": "Kilo Code AI Asistanı CLI",
       "cursor": "Cursor AI Kod Düzenleyici",
       "continue": "Continue AI Asistanı",
       "opencode": "OpenCode AI kodlama ajanı (Terminal)",

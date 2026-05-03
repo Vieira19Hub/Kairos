@@ -386,10 +386,40 @@ export async function handleChatCore({
   comboName,
   comboStrategy = null,
   isCombo = false,
+  _smartRoutingPlan = null,
+  _currentSmartRouteIndex = 0,
 }) {
   let { provider, model, extendedContext } = modelInfo;
   const requestedModel =
     typeof body?.model === "string" && body.model.trim().length > 0 ? body.model : model;
+
+  // ── Global Smart Routing (T44) ──
+  // Intercept 'smart' requests and build an ordered routing plan across providers.
+  if (
+    !_smartRoutingPlan &&
+    (provider === "smart" || model === "smart" || requestedModel === "smart")
+  ) {
+    try {
+      const { buildSmartRoutingPlan } = await import("../services/smartRouter.ts");
+      _smartRoutingPlan = await buildSmartRoutingPlan(body);
+
+      if (_smartRoutingPlan && _smartRoutingPlan.length > 0) {
+        _currentSmartRouteIndex = 0;
+        const target = _smartRoutingPlan[0];
+        provider = target.provider;
+        model = target.model;
+        // Update modelInfo so downstream logic (format detection, executor resolution) works correctly
+        modelInfo = { ...modelInfo, provider, model };
+        log?.info?.(
+          "SMART_ROUTING",
+          `Intent detected: ${target.intent}. Initial target: ${provider}/${model}`
+        );
+      }
+    } catch (err) {
+      log?.error?.("SMART_ROUTING", `Failed to build routing plan: ${err}`);
+    }
+  }
+
   const startTime = Date.now();
   const persistFailureUsage = (statusCode: number, errorCode?: string | null) => {
     saveRequestUsage({
@@ -1329,8 +1359,38 @@ export async function handleChatCore({
       error instanceof Error && error.name ? error.name : "upstream_error"
     );
     console.log(`${COLORS.red}[ERROR] ${failureMessage}${COLORS.reset}`);
+
+    // Global Smart Routing Fallback (T44)
+    if (_smartRoutingPlan && _currentSmartRouteIndex < _smartRoutingPlan.length - 1) {
+      _currentSmartRouteIndex++;
+      const nextRoute = _smartRoutingPlan[_currentSmartRouteIndex];
+      log?.info?.(
+        "SMART_ROUTING",
+        `Target failed (${failureStatus}). Fallback to ${nextRoute.provider}/${nextRoute.model}`
+      );
+      return handleChatCore({
+        body,
+        modelInfo: { ...modelInfo, provider: nextRoute.provider, model: nextRoute.model },
+        credentials,
+        log,
+        onCredentialsRefreshed,
+        onRequestSuccess,
+        onDisconnect,
+        clientRawRequest,
+        connectionId,
+        apiKeyInfo,
+        userAgent,
+        comboName,
+        comboStrategy,
+        isCombo,
+        _smartRoutingPlan,
+        _currentSmartRouteIndex,
+      });
+    }
+
     return createErrorResult(HTTP_STATUS.BAD_GATEWAY, failureMessage);
   }
+
   // We need to peek at the error text if it's 400 for Qwen
   let upstreamErrorParsed = false;
   let parsedStatusCode = providerResponse.status;
@@ -1436,6 +1496,36 @@ export async function handleChatCore({
       message = details.message;
       retryAfterMs = details.retryAfterMs;
       upstreamErrorBody = details.responseBody;
+    }
+
+    // ── Global Smart Routing Fallback (T44) ──
+    // If we have an active smart routing plan and the current target failed,
+    // move to the next provider in the plan instead of just returning an error.
+    if (_smartRoutingPlan && _currentSmartRouteIndex < _smartRoutingPlan.length - 1) {
+      _currentSmartRouteIndex++;
+      const nextRoute = _smartRoutingPlan[_currentSmartRouteIndex];
+      log?.info?.(
+        "SMART_ROUTING",
+        `Target failed (${statusCode}). Fallback to ${nextRoute.provider}/${nextRoute.model}`
+      );
+      return handleChatCore({
+        body,
+        modelInfo: { ...modelInfo, provider: nextRoute.provider, model: nextRoute.model },
+        credentials,
+        log,
+        onCredentialsRefreshed,
+        onRequestSuccess,
+        onDisconnect,
+        clientRawRequest,
+        connectionId,
+        apiKeyInfo,
+        userAgent,
+        comboName,
+        comboStrategy,
+        isCombo,
+        _smartRoutingPlan,
+        _currentSmartRouteIndex,
+      });
     }
 
     // T06/T10/T36: classify provider errors and persist terminal account states.

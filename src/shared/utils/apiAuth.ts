@@ -40,6 +40,10 @@ const PUBLIC_API_ROUTES = [
 
   // OAuth callback routes — provider redirects back here
   "/api/oauth/",
+
+  // HUD & Smart Routing Overrides — must be accessible to floating HUD components
+  "/api/config/override",
+  "/api/health",
 ];
 
 // ──────────────── Auth Verification ────────────────

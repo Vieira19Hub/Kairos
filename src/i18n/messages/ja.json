@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Factory Droid - 手動構成",
     "openClawManualConfiguration": "オープンクロー - 手動設定",
     "clineManualConfiguration": "クライン手動設定",
-    "kiloManualConfiguration": "キロコードの手動設定",
     "whenToUseLabel": "いつ使用するか",
     "openToolDocs": "ツールドキュメントを開く",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "高速コーディングとコマンド実行ループに重点を置いた軽量のターミナル エージェントが必要な場合に使用します。",
       "openclaw": "Open Claw スタイルのコーディング エージェントが必要だが、OmniRoute ポリシーを通じてルーティングされる場合に使用します。",
       "cline": "エディター内でコーディング エージェントを構成し、OmniRoute モデルを使用したガイド付きセットアップが必要な場合に使用します。",
-      "kilo": "ワークフローが Kilo Code コマンドと高速反復編集に依存している場合に使用します。",
       "cursor": "Cursor でコーディングし、OmniRoute を介してカスタム OpenAI 互換モデルが必要な場合に使用します。",
       "continue": "IDE で続行を実行し、移植可能な JSON ベースのプロバイダー構成が必要な場合に使用します。",
       "opencode": "ターミナルネイティブのエージェントの実行と OpenCode によるスクリプトによる自動化を希望する場合に使用します。",
@@ -648,7 +646,6 @@
       "droid": "ファクトリー ドロイド AI アシスタント",
       "openclaw": "オープンクロー AI アシスタント",
       "cline": "Cline AI コーディング アシスタント CLI",
-      "kilo": "Kilo Code AI アシスタント CLI",
       "cursor": "カーソルAIコードエディター",
       "continue": "AIアシスタントを続ける",
       "opencode": "OpenCode AI coding agent (Terminal)",

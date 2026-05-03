@@ -624,7 +624,6 @@
     "droidManualConfiguration": "Фабричен Droid - Ръчна конфигурация",
     "openClawManualConfiguration": "Open Claw - Ръчна конфигурация",
     "clineManualConfiguration": "Ръчна конфигурация на Cline",
-    "kiloManualConfiguration": "Ръчна конфигурация на Kilo Code",
     "whenToUseLabel": "Кога да използвате",
     "openToolDocs": "Отворете документите на инструмента",
     "toolUseCases": {
@@ -633,7 +632,6 @@
       "droid": "Използвайте, когато имате нужда от лек терминален агент, фокусиран върху цикли за бързо кодиране и изпълнение на команди.",
       "openclaw": "Използвайте, когато искате агент за кодиране в стил Open Claw, но насочен през политиките на OmniRoute.",
       "cline": "Използвайте, когато конфигурирате кодиращи агенти вътре в редактори и искате насочвана настройка с OmniRoute модели.",
-      "kilo": "Използвайте, когато вашият работен процес зависи от команди на Kilo Code и бързи итеративни редакции.",
       "cursor": "Използвайте, когато кодирате в Cursor и имате нужда от персонализирани OpenAI-съвместими модели чрез OmniRoute.",
       "continue": "Използвайте, когато изпълнявате Continue в IDE и имате нужда от преносима JSON-базирана конфигурация на доставчик.",
       "opencode": "Използвайте, когато предпочитате нативни за терминални агенти и скриптова автоматизация чрез OpenCode.",
@@ -648,7 +646,6 @@
       "droid": "Фабричен Droid AI Assistant",
       "openclaw": "Open Claw AI Assistant",
       "cline": "Cline AI Coding Assistant CLI",
-      "kilo": "Kilo Code AI Assistant CLI",
       "cursor": "Cursor AI Code Editor",
       "continue": "Продължете AI Assistant",
       "opencode": "OpenCode AI coding agent (Terminal)",

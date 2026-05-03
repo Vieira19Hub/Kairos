@@ -13,10 +13,13 @@ import { saveCliToolLastConfigured, deleteCliToolLastConfigured } from "@/lib/db
 import { cliModelConfigSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { getApiKeyById } from "@/lib/localDb";
+import { readSecretsFile, writeSecretsFile } from "@/lib/secretsFileManager";
 
 const getCodexConfigPath = () => getCliConfigPaths("codex").config;
 const getCodexAuthPath = () => getCliConfigPaths("codex").auth;
 const getCodexDir = () => path.dirname(getCodexConfigPath());
+
+const CODEX_SENSITIVE_KEYS = ["apiKey", "api_key", "openaiApiKey", "OPENAI_API_KEY", "token"];
 
 // Parse TOML config to object (simple parser for codex config)
 const parseToml = (content: string) => {
@@ -227,17 +230,17 @@ export async function POST(request: Request) {
     const configContent = toToml(parsed);
     await fs.writeFile(configPath, configContent);
 
-    // Update auth.json with OPENAI_API_KEY (Codex reads this first)
+    // Update auth.json with OPENAI_API_KEY (Codex reads this first) - encrypted
     let authData: Record<string, any> = {};
     try {
-      const existingAuth = await fs.readFile(authPath, "utf-8");
-      authData = JSON.parse(existingAuth);
+      const decrypted = await readSecretsFile(authPath, CODEX_SENSITIVE_KEYS);
+      if (decrypted) authData = decrypted;
     } catch {
       /* No existing auth */
     }
 
     authData.OPENAI_API_KEY = apiKey;
-    await fs.writeFile(authPath, JSON.stringify(authData, null, 2));
+    await writeSecretsFile(authPath, authData, CODEX_SENSITIVE_KEYS);
 
     // Persist last-configured timestamp
     try {
@@ -301,15 +304,16 @@ export async function DELETE() {
     // Remove OPENAI_API_KEY from auth.json
     const authPath = getCodexAuthPath();
     try {
-      const existingAuth = await fs.readFile(authPath, "utf-8");
-      const authData = JSON.parse(existingAuth);
-      delete authData.OPENAI_API_KEY;
+      const decrypted = await readSecretsFile(authPath, CODEX_SENSITIVE_KEYS);
+      if (decrypted) {
+        delete decrypted.OPENAI_API_KEY;
 
-      // Write back or delete if empty
-      if (Object.keys(authData).length === 0) {
-        await fs.unlink(authPath);
-      } else {
-        await fs.writeFile(authPath, JSON.stringify(authData, null, 2));
+        // Write back or delete if empty
+        if (Object.keys(decrypted).length === 0) {
+          await fs.unlink(authPath);
+        } else {
+          await writeSecretsFile(authPath, decrypted, CODEX_SENSITIVE_KEYS);
+        }
       }
     } catch {
       /* No auth file */
