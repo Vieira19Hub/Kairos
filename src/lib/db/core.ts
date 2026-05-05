@@ -253,6 +253,22 @@ const SCHEMA_SQL = `
   );
   CREATE INDEX IF NOT EXISTS idx_sc_sig ON semantic_cache(signature);
   CREATE INDEX IF NOT EXISTS idx_sc_model ON semantic_cache(model);
+
+  -- Admin Users (Phase 5 - OAuth Centralization)
+  CREATE TABLE IF NOT EXISTS admin_users (
+    id TEXT PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    name TEXT,
+    avatar_url TEXT,
+    provider TEXT NOT NULL,
+    provider_id TEXT,
+    role TEXT NOT NULL DEFAULT 'viewer',
+    created_at INTEGER NOT NULL,
+    last_login_at INTEGER,
+    is_active INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE INDEX IF NOT EXISTS idx_admin_users_email ON admin_users(email);
+  CREATE INDEX IF NOT EXISTS idx_admin_users_provider ON admin_users(provider, provider_id);
 `;
 
 // ──────────────── Column Mapping ────────────────

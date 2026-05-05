@@ -29,12 +29,22 @@ OmniRoute/
 
 ## ✅ Milestones Complete
 
-| Milestone               | Status         | Notes                            |
+<<<<<<< Updated upstream
+| Milestone | Status | Notes |
 | ----------------------- | -------------- | -------------------------------- |
-| 1. Protocol & Stability | ✅ Complete    | Core gateway                     |
-| 2. Ecosystem Expansion  | ✅ Complete    | MCP, Electron, Analytics         |
-| 3. Intelligence         | ✅ Complete    | Smart Routing, Fallback, Plugins |
-| 4. Security             | 🟡 In Progress | Phase A done                     |
+| 1. Protocol & Stability | ✅ Complete | Core gateway |
+| 2. Ecosystem Expansion | ✅ Complete | MCP, Electron, Analytics |
+| 3. Intelligence | ✅ Complete | Smart Routing, Fallback, Plugins |
+| 4. Security | 🟡 In Progress | Phase A done |
+=======
+| Milestone | Status | Notes |
+|-----------|--------|-------|
+| 1. Protocol & Stability | ✅ Complete | Core gateway |
+| 2. Ecosystem Expansion | ✅ Complete | MCP, Electron, Analytics |
+| 3. Intelligence | ✅ Complete | Smart Routing, Fallback, Plugins |
+| 4. Security | 🟡 In Progress | Phase A done |
+
+> > > > > > > Stashed changes
 
 ## 🔐 Security — Phase A (Complete)
 
@@ -71,15 +81,27 @@ npm run electron:build
 
 ## 📋 Key Commands
 
-| Command                  | Description      |
+<<<<<<< Updated upstream
+| Command | Description |
 | ------------------------ | ---------------- |
-| `npm run dev`            | Start dev server |
-| `npm run build`          | Production build |
-| `npm run electron:dev`   | Run Electron app |
-| `npm run test:unit`      | Run unit tests   |
-| `npm run test:vitest`    | Run vitest tests |
-| `npm run lint`           | ESLint           |
-| `npm run typecheck:core` | TypeScript check |
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run electron:dev` | Run Electron app |
+| `npm run test:unit` | Run unit tests |
+| `npm run test:vitest` | Run vitest tests |
+| `npm run lint` | ESLint |
+=======
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run electron:dev` | Run Electron app |
+| `npm run test:unit` | Run unit tests |
+| `npm run test:vitest` | Run vitest tests |
+| `npm run lint` | ESLint |
+
+> > > > > > > Stashed changes
+> > > > > > > | `npm run typecheck:core` | TypeScript check |
 
 ## 🎯 Next Steps (From Phase 4)
 
@@ -107,5 +129,11 @@ npm run electron:build
 
 ---
 
+<<<<<<< Updated upstream
 _Last updated: 2026-05-03_
 _Status: Production Ready_
+=======
+_Last updated: 2026-05-03_
+_Status: Production Ready_
+
+> > > > > > > Stashed changes

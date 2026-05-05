@@ -5,6 +5,7 @@ import { SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { loginSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
+import { getUserByEmail, createPasswordUser, updateLastLogin } from "@/lib/db/adminUsers";
 
 // SECURITY: No hardcoded fallback — JWT_SECRET must be configured.
 if (!process.env.JWT_SECRET) {
@@ -53,13 +54,36 @@ export async function POST(request) {
     }
 
     if (isValid) {
+      // Get or create admin user for password login
+      const adminEmail = process.env.ADMIN_SEED_EMAIL || "admin@omniroute.local";
+      let adminUser = await getUserByEmail(adminEmail);
+
+      if (!adminUser) {
+        try {
+          adminUser = await createPasswordUser({ email: adminEmail, name: "Admin" });
+        } catch (e) {
+          // User might have been created by another concurrent request
+          adminUser = await getUserByEmail(adminEmail);
+        }
+      }
+
+      if (adminUser) {
+        await updateLastLogin(adminUser.id);
+      }
+
       const forceSecureCookie = process.env.AUTH_COOKIE_SECURE === "true";
       const forwardedProtoHeader = request.headers.get("x-forwarded-proto") || "";
       const forwardedProto = forwardedProtoHeader.split(",")[0].trim().toLowerCase();
       const isHttpsRequest = forwardedProto === "https" || request.nextUrl?.protocol === "https:";
       const useSecureCookie = forceSecureCookie || isHttpsRequest;
 
-      const token = await new SignJWT({ authenticated: true })
+      const token = await new SignJWT({
+        authenticated: true,
+        userId: adminUser?.id || "unknown",
+        email: adminUser?.email || adminEmail,
+        role: adminUser?.role || "admin",
+        provider: "password",
+      })
         .setProtectedHeader({ alg: "HS256" })
         .setExpirationTime("30d")
         .sign(SECRET);

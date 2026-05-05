@@ -82,7 +82,10 @@
     "prepublishOnly": "npm run build:cli",
     "postinstall": "node scripts/postinstall.mjs",
     "prepare": "husky",
-    "system-info": "node scripts/system-info.mjs"
+    "system-info": "node scripts/system-info.mjs",
+    "setup:oauth": "npx tsx scripts/setup-oauth-env.ts",
+    "verify:oauth": "npx tsx scripts/verify-oauth-env.ts",
+    "test:oauth": "npx tsx scripts/test-oauth-endpoints.ts"
   },
   "dependencies": {
     "@lobehub/icons": "^5.0.1",

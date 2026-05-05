@@ -22,6 +22,10 @@ const PUBLIC_API_ROUTES = [
   "/api/auth/login",
   "/api/auth/logout",
   "/api/auth/status",
+  "/api/auth/google",
+  "/api/auth/google/callback",
+  "/api/auth/github",
+  "/api/auth/github/callback",
 
   // Settings check — used by login page / onboarding
   "/api/settings/require-login",
