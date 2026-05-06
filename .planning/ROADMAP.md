@@ -40,22 +40,29 @@
 
 ## 🧭 Status Atual
 
-**Último commit:** `48947b2e` — OAuth Centralization  
-**Branch:** 5 commits à frente da origin/main  
-**Fase atual:** Phase C — Audit Compliance
+**Último commit:** `70660664` — Phase 5 OAuth  
+**Branch:** 6 commits à frente da origin/main  
+**Fase atual:** Phase B completa — Secrets Manager Integration
 
 ### ✅ Completado Recentemente
 
-- [x] Commit OAuth pendente (AdminUsersTab, APIs, HUD)
-- [x] Phase B: Secrets Manager Integration completa
-- [x] Estrutura de providers secretos implementada
+- [x] Commit OAuth pendente (AdminUsersTab, APIs, HUD) — `70660664`
+- [x] Phase B: Secrets Manager Integration (Doppler/AWS/Vault/Env)
+  - `src/lib/secrets/secretsProvider.ts` — interface abstrata
+  - `src/lib/secrets/providers/envProvider.ts` — fallback env (read-only)
+  - `src/lib/secrets/providers/dopplerProvider.ts` — Doppler REST API
+  - `src/lib/secrets/providers/awsProvider.ts` — AWS Secrets Manager SDK v3
+  - `src/lib/secrets/providers/vaultProvider.ts` — HashiCorp Vault KV v2
+  - `src/lib/secrets/secretsManager.ts` — orchestrator com cache (TTL=60s)
+  - `src/app/api/admin/secrets/status/route.ts` — admin status endpoint
+  - `tests/unit/secrets-manager.test.mjs` — 15 testes unitários
 
 ### 📌 Próximos Passos
 
 1. **Phase C**: Audit Compliance (SOC2, GDPR)
-2. Configurar credenciais OAuth no `.env.local`
-3. Testar fluxo OAuth no browser
-4. Push para origin/main
+2. Push para origin/main quando tiveres acesso
+3. Configurar credenciais OAuth no `.env.local`
+4. Testar fluxo OAuth no browser
 
 ---
 
