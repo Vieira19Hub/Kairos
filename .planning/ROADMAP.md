@@ -11,14 +11,14 @@
 - [x] Phase 4.4: Stream Recovery & Error Normalization
 - [x] Phase 4.5: OpenAI Compatibility Test Suite
 
-## Milestone 2: Ecosystem Expansion 🟡
+## Milestone 2: Ecosystem Expansion ✅
 
-- [x] Phase 5: OAuth Centralization (Google/GitHub Login) ✅
+- [x] Phase 5: OAuth Centralization (Google/GitHub Login)
 - [x] Phase 6: MCP Server Integration (25 tools, 3 transports)
 - [x] Phase 7: Electron Desktop App Wrapper
 - [x] Phase 8: Advanced Analytics & Token Usage Tracking
 
-## Milestone 3: Intelligence & Optimization 🟡
+## Milestone 3: Intelligence & Optimization ✅
 
 - [x] Phase 9: Smart Routing (Cost/Latency/Accuracy)
 - [x] Phase 10: Automatic Provider Fallback
@@ -52,30 +52,56 @@
   - `src/app/api/admin/gdpr/erase/route.ts` — user data erasure
   - `ComplianceTab.tsx` — dashboard compliance panel
 
+## Milestone 5: Production Readiness ✅
+
+- [x] Phase D: CI/CD Pipeline (GitHub Actions — CI + Release workflows)
+- [x] Phase E: Docker & Containerização (multi-stage Dockerfile + docker-compose)
+- [x] Phase F: Production Monitoring (health enhanced + Prometheus metrics)
+  - `GET /api/health` — DB, API keys, secrets status
+  - `GET /api/metrics` — Prometheus-compatible with METRICS_SECRET protection
+- [x] Phase G: OpenAPI Documentation (Scalar UI em /api-docs)
+  - `src/lib/openapi/spec.ts` — OpenAPI 3.1 spec
+  - `src/app/api-docs/page.tsx` — Scalar API Reference UI
+- [x] Phase H: Performance & Load Testing (load-test.ts com P95)
+  - `scripts/load-test.ts` — concurrent load test with P95 latency metrics
+  - `npm run load-test`
+
 ---
 
 ## 🧭 Status Atual
 
-**Último commit:** `2ba10ddb` — Phase C: Audit Compliance  
-**Branch:** 7 commits à frente da origin/main  
-**Milestone 4: Security & Enterprise — 100% COMPLETO ✅**
+**Último commit:** `6c97989e` — Milestone 5: Production Readiness  
+**Branch:** 10 commits à frente da origin/main  
+**OmniRoute v3.5.2 — PRODUCTION READY 🚀**
 
-### Commits Recentes
+### Commits Recentes (5 sessões)
 
 | Commit | Descrição |
 |--------|-----------|
 | `70660664` | Phase 5 OAuth (AdminUsersTab, HUD, health remediation) |
 | `6aa2d421` | Phase B: Secrets Manager Integration (Doppler/AWS/Vault) |
 | `2ba10ddb` | Phase C: Audit Compliance (SOC2 + GDPR) |
+| `387b98cc` | docs: update ROADMAP — Milestone 4 complete |
+| `6c97989e` | Milestone 5: Production Readiness (Monitoring + OpenAPI + Load Test) |
+
+### Resumo de Implementação
+
+- **Phase 5 OAuth:** AdminUsersTab, HUD stats, health remediation API
+- **Phase B Secrets:** 4 providers (Doppler/AWS/Vault/Env) com cache 60s
+- **Phase C Audit:** 28 acções auditáveis, 7 GDPR, Key TTL
+- **Phase F Monitoring:** Health check melhorado + Prometheus metrics
+- **Phase G OpenAPI:** Scalar UI em `/api-docs`
+- **Phase H Load Test:** Script de carga com P95
 
 ### 📌 Próximos Passos
 
 1. Push para origin/main quando tiveres acesso
 2. Configurar credenciais OAuth no `.env.local`
 3. Testar fluxo OAuth no browser
-4. Milestone 5: Production Readiness
+4. Configurar GitHub Secrets (OMNI_MASTER_KEY_TEST, JWT_SECRET_TEST, METRICS_SECRET)
+5. Deploy com Docker + Traefik
 
 ---
 
-_Status: Milestone 4 — COMPLETO ✅ — Ready for Production_  
+_OmniRoute v3.5.2 — ALL MILESTONES COMPLETE ✅_  
 _Last updated: 2026-05-07_
