@@ -55,7 +55,8 @@ export async function POST(request) {
 
     if (isValid) {
       // Get or create admin user for password login
-      const adminEmail = process.env.ADMIN_SEED_EMAIL || "admin@omniroute.local";
+      const adminEmail =
+        validation.data.email || process.env.ADMIN_SEED_EMAIL || "admin@omniroute.local";
       let adminUser = await getUserByEmail(adminEmail);
 
       if (!adminUser) {

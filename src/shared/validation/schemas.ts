@@ -207,6 +207,7 @@ export const updateSettingsSchema = z.object({
 // ──── Auth Schemas ────
 
 export const loginSchema = z.object({
+  email: z.string().email("Invalid email address").optional(),
   password: z.string().min(1, "Password is required").max(200),
 });
 

@@ -25,32 +25,39 @@
 - [x] Phase 11: Community Plugin System
 - [x] Phase 12: Agent Task Delegation via MCP (delegate_task + discover_gateways)
 
-## Milestone 4: Security & Enterprise
+## Milestone 4: Security & Enterprise 🟡
 
 - [x] Phase A: Envelope Encryption (AES-256-GCM)
   - `src/lib/crypto.ts` - Módulo de criptografia
   - `src/lib/providerKeyStore.ts` - Storage SQLite cifrado
   - `scripts/migrate-keys.ts` - Script de migração
   - `scripts/generate-master-key.ts` - Geração de master key
-- [ ] Phase B: Secrets Manager Integration (Doppler/AWS/Vault)
+  - `src/lib/secretsFileManager.ts` - Cifração de ficheiros de config externos
+- [x] Phase B: Secrets Manager Integration (Doppler/AWS/Vault)
 - [ ] Phase C: Audit Compliance (SOC2, GDPR ready)
 
 ---
 
-## 🧭 Próximos Passos
+## 🧭 Status Atual
 
-### Imediato
+**Último commit:** `48947b2e` — OAuth Centralization  
+**Branch:** 5 commits à frente da origin/main  
+**Fase atual:** Phase C — Audit Compliance
 
-1. Configurar credenciais OAuth (Google + GitHub) no .env.local
-2. Testar fluxo OAuth no browser
-3. Completar UI de gestão de utilizadores no dashboard
+### ✅ Completado Recentemente
 
-### Proximo Milestone
+- [x] Commit OAuth pendente (AdminUsersTab, APIs, HUD)
+- [x] Phase B: Secrets Manager Integration completa
+- [x] Estrutura de providers secretos implementada
 
-1. Iniciar Phase B: Secrets Manager Integration
-2. Implementar Phase C: Audit Compliance (SOC2, GDPR)
+### 📌 Próximos Passos
+
+1. **Phase C**: Audit Compliance (SOC2, GDPR)
+2. Configurar credenciais OAuth no `.env.local`
+3. Testar fluxo OAuth no browser
+4. Push para origin/main
 
 ---
 
-_Status: Phase 5 (OAuth) complete - awaiting credentials configuration_
-_Last updated: 2026-05-05_
+_Status: Phase A & B Security Complete - Ready for Phase C_
+_Last updated: 2026-05-06_
