@@ -265,10 +265,32 @@ const SCHEMA_SQL = `
     role TEXT NOT NULL DEFAULT 'viewer',
     created_at INTEGER NOT NULL,
     last_login_at INTEGER,
-    is_active INTEGER NOT NULL DEFAULT 1
+    is_active INTEGER NOT NULL DEFAULT 1,
+    deleted_at INTEGER
   );
   CREATE INDEX IF NOT EXISTS idx_admin_users_email ON admin_users(email);
   CREATE INDEX IF NOT EXISTS idx_admin_users_provider ON admin_users(provider, provider_id);
+
+  -- Audit Log (Phase C - SOC2/GDPR Compliance)
+  CREATE TABLE IF NOT EXISTS audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp TEXT NOT NULL DEFAULT (datetime('now')),
+    actor_id TEXT NOT NULL,
+    actor_email TEXT,
+    action TEXT NOT NULL,
+    resource TEXT NOT NULL,
+    result TEXT NOT NULL CHECK(result IN ('SUCCESS','FAILURE','WARNING')),
+    metadata TEXT,
+    ip_address TEXT,
+    user_agent TEXT,
+    severity TEXT NOT NULL DEFAULT 'INFO'
+                 CHECK(severity IN ('DEBUG','INFO','WARNING','ERROR','CRITICAL'))
+  );
+  CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_log(timestamp);
+  CREATE INDEX IF NOT EXISTS idx_audit_actor ON audit_log(actor_id);
+  CREATE INDEX IF NOT EXISTS idx_audit_action ON audit_log(action);
+  CREATE INDEX IF NOT EXISTS idx_audit_resource ON audit_log(resource);
+  CREATE INDEX IF NOT EXISTS idx_audit_severity ON audit_log(severity);
 `;
 
 // ──────────────── Column Mapping ────────────────
@@ -422,6 +444,23 @@ function ensureCallLogsColumns(db: SqliteDatabase) {
   }
 }
 
+function ensureAdminUsersColumns(db: SqliteDatabase) {
+  try {
+    const columns = db.prepare("PRAGMA table_info(admin_users)").all() as Array<{
+      name?: string;
+    }>;
+    const columnNames = new Set(columns.map((column) => String(column.name ?? "")));
+
+    if (!columnNames.has("deleted_at")) {
+      db.exec("ALTER TABLE admin_users ADD COLUMN deleted_at INTEGER");
+      console.log("[DB] Added admin_users.deleted_at column");
+    }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn("[DB] Failed to verify admin_users schema:", message);
+  }
+}
+
 export function getDbInstance(): SqliteDatabase {
   const existing = getDb();
   if (existing) return existing;
@@ -515,6 +554,7 @@ export function getDbInstance(): SqliteDatabase {
   ensureProviderConnectionsColumns(db);
   ensureUsageHistoryColumns(db);
   ensureCallLogsColumns(db);
+  ensureAdminUsersColumns(db);
 
   // ── Versioned Migrations ──
   // Auto-seed 001 as applied (the inline SCHEMA_SQL already created these tables)

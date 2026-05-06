@@ -14,6 +14,7 @@ import {
   type EncryptedValue,
   MasterKeyNotConfiguredError,
 } from "./crypto";
+import { logAuditEvent } from "./audit/auditLog";
 
 interface ProviderKeyRow {
   id: string;
@@ -40,6 +41,16 @@ function ensureTableExists(): void {
       updated_at INTEGER NOT NULL
     )
   `);
+
+  try {
+    db.exec(`ALTER TABLE provider_keys ADD COLUMN expires_at TEXT`);
+  } catch { /* column already exists */ }
+  try {
+    db.exec(`ALTER TABLE provider_keys ADD COLUMN rotation_days INTEGER DEFAULT 90`);
+  } catch { /* column already exists */ }
+  try {
+    db.exec(`ALTER TABLE provider_keys ADD COLUMN last_rotated_at TEXT`);
+  } catch { /* column already exists */ }
 }
 
 export async function saveProviderKey(provider: string, plainKey: string): Promise<void> {
@@ -61,11 +72,28 @@ export async function saveProviderKey(provider: string, plainKey: string): Promi
        SET encrypted_key = ?, key_hint = ?, updated_at = ? 
        WHERE provider = ?`
     ).run(JSON.stringify(encrypted), keyHint, now, provider);
+
+    logAuditEvent({
+      actorId: "system",
+      action: "KEY_ROTATED",
+      resource: `provider:${provider}`,
+      result: "SUCCESS",
+      metadata: { keyId: existing.id },
+    });
   } else {
+    const keyId = uuidv4();
     db.prepare(
       `INSERT INTO provider_keys (id, provider, encrypted_key, key_hint, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?)`
-    ).run(uuidv4(), provider, JSON.stringify(encrypted), keyHint, now, now);
+    ).run(keyId, provider, JSON.stringify(encrypted), keyHint, now, now);
+
+    logAuditEvent({
+      actorId: "system",
+      action: "KEY_CREATED",
+      resource: `provider:${provider}`,
+      result: "SUCCESS",
+      metadata: { keyId },
+    });
   }
 }
 
@@ -101,6 +129,17 @@ export async function deleteProviderKey(provider: string): Promise<boolean> {
 
   const db = getDb();
   const result = db.prepare("DELETE FROM provider_keys WHERE provider = ?").run(provider);
+
+  if (result.changes > 0) {
+    logAuditEvent({
+      actorId: "system",
+      action: "KEY_DELETED",
+      resource: `provider:${provider}`,
+      result: "SUCCESS",
+      severity: "WARNING",
+    });
+  }
+
   return result.changes > 0;
 }
 

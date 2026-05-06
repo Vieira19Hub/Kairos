@@ -23,6 +23,7 @@ import ResilienceTab from "./components/ResilienceTab";
 import CliproxyapiSettingsTab from "./components/CliproxyapiSettingsTab";
 
 import AdminUsersTab from "./components/AdminUsersTab";
+import ComplianceTab from "./components/ComplianceTab";
 
 const tabs = [
   { id: "general", labelKey: "general", icon: "settings" },
@@ -106,6 +107,7 @@ export default function SettingsPage() {
             <div className="flex flex-col gap-6">
               <SecurityTab />
               <AdminUsersTab />
+              <ComplianceTab />
             </div>
           )}
 

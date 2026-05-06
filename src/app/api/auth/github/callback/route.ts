@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { SignJWT } from "jose";
 import { findOrCreateUser } from "@/lib/db/adminUsers";
+import { logAuditEvent } from "@/lib/audit/auditLog";
 
 const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
 const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
@@ -153,9 +154,29 @@ export async function GET(request: Request) {
       path: "/",
     });
 
+    logAuditEvent({
+      actorId: user.id,
+      actorEmail: user.email,
+      action: "AUTH_OAUTH_SUCCESS",
+      resource: "provider:github",
+      result: "SUCCESS",
+      metadata: { userId: user.id },
+      ipAddress: request.headers.get("x-forwarded-for") ?? undefined,
+      userAgent: request.headers.get("user-agent") ?? undefined,
+    });
+
     return NextResponse.redirect(new URL("/dashboard", request.url));
   } catch (err) {
     console.error("[GITHUB_OAUTH] Callback error:", err);
+    logAuditEvent({
+      action: "AUTH_OAUTH_FAILURE",
+      resource: "provider:github",
+      result: "FAILURE",
+      metadata: { error: err instanceof Error ? err.message : String(err) },
+      ipAddress: request.headers.get("x-forwarded-for") ?? undefined,
+      userAgent: request.headers.get("user-agent") ?? undefined,
+      severity: "WARNING",
+    });
     return NextResponse.redirect(new URL("/login?error=oauth_failed", request.url));
   }
 }

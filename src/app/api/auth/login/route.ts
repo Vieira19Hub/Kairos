@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { loginSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 import { getUserByEmail, createPasswordUser, updateLastLogin } from "@/lib/db/adminUsers";
+import { logAuditEvent } from "@/lib/audit/auditLog";
 
 // SECURITY: No hardcoded fallback — JWT_SECRET must be configured.
 if (!process.env.JWT_SECRET) {
@@ -97,8 +98,28 @@ export async function POST(request) {
         path: "/",
       });
 
+      logAuditEvent({
+        actorId: adminUser?.id || "unknown",
+        actorEmail: adminUser?.email || adminEmail,
+        action: "AUTH_LOGIN_SUCCESS",
+        resource: `user:${adminUser?.id}`,
+        result: "SUCCESS",
+        ipAddress: request.headers.get("x-forwarded-for") ?? undefined,
+        userAgent: request.headers.get("user-agent") ?? undefined,
+      });
+
       return NextResponse.json({ success: true });
     }
+
+    logAuditEvent({
+      action: "AUTH_LOGIN_FAILURE",
+      resource: `email:${validation.data.email || "unknown"}`,
+      result: "FAILURE",
+      metadata: { reason: "invalid_credentials" },
+      ipAddress: request.headers.get("x-forwarded-for") ?? undefined,
+      userAgent: request.headers.get("user-agent") ?? undefined,
+      severity: "WARNING",
+    });
 
     return NextResponse.json({ error: "Invalid password" }, { status: 401 });
   } catch (error) {

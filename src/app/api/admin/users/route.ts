@@ -9,6 +9,7 @@ import {
   reactivateUser,
   AdminUser,
 } from "@/lib/db/adminUsers";
+import { logAuditEvent } from "@/lib/audit/auditLog";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -105,11 +106,27 @@ export async function PATCH(request: Request) {
 
     if (action === "deactivate") {
       await deactivateUser(userId);
+      logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email,
+        action: "USER_DEACTIVATED",
+        resource: `user:${userId}`,
+        result: "SUCCESS",
+        severity: "WARNING",
+      });
       return NextResponse.json({ success: true });
     }
 
     if (action === "reactivate") {
       await reactivateUser(userId);
+      logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email,
+        action: "USER_UPDATED",
+        resource: `user:${userId}`,
+        result: "SUCCESS",
+        metadata: { action: "reactivate" },
+      });
       return NextResponse.json({ success: true });
     }
 
@@ -118,6 +135,14 @@ export async function PATCH(request: Request) {
         return NextResponse.json({ error: "Invalid role" }, { status: 400 });
       }
       await updateUserRole(userId, role);
+      logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email,
+        action: "USER_ROLE_CHANGED",
+        resource: `user:${userId}`,
+        result: "SUCCESS",
+        metadata: { newRole: role },
+      });
       return NextResponse.json({ success: true });
     }
 
