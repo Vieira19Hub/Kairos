@@ -1,107 +1,102 @@
-# Roadmap: OmniRoute
+# Roadmap: Kairos AI Gateway
 
-## Milestone 1: Protocol & Stability ✅
-
-- [x] Phase 1: Core SSE Gateway Implementation
-- [x] Phase 2: OpenAI Compatibility Layer (Chat/Completions)
-- [x] Phase 3: Dashboard V1 (Provider Management)
-- [x] Phase 4.1: Rate Limiting por API Key
-- [x] Phase 4.2: Circuit Breaker para Providers
-- [x] Phase 4.3: Structured Logging (Pino + OpenTelemetry)
-- [x] Phase 4.4: Stream Recovery & Error Normalization
-- [x] Phase 4.5: OpenAI Compatibility Test Suite
-
-## Milestone 2: Ecosystem Expansion ✅
-
-- [x] Phase 5: OAuth Centralization (Google/GitHub Login)
-- [x] Phase 6: MCP Server Integration (25 tools, 3 transports)
-- [x] Phase 7: Electron Desktop App Wrapper
-- [x] Phase 8: Advanced Analytics & Token Usage Tracking
-
-## Milestone 3: Intelligence & Optimization ✅
-
-- [x] Phase 9: Smart Routing (Cost/Latency/Accuracy)
-- [x] Phase 10: Automatic Provider Fallback
-- [x] Phase 11: Community Plugin System
-- [x] Phase 12: Agent Task Delegation via MCP (delegate_task + discover_gateways)
-
-## Milestone 4: Security & Enterprise ✅
-
-- [x] Phase A: Envelope Encryption (AES-256-GCM)
-  - `src/lib/crypto.ts` - Módulo de criptografia
-  - `src/lib/providerKeyStore.ts` - Storage SQLite cifrado
-  - `scripts/migrate-keys.ts` - Script de migração
-  - `scripts/generate-master-key.ts` - Geração de master key
-  - `src/lib/secretsFileManager.ts` - Cifração de ficheiros de config externos
-- [x] Phase B: Secrets Manager Integration (Doppler/AWS/Vault)
-  - `src/lib/secrets/secretsProvider.ts` — interface abstrata
-  - `src/lib/secrets/providers/envProvider.ts` — fallback env (read-only)
-  - `src/lib/secrets/providers/dopplerProvider.ts` — Doppler REST API
-  - `src/lib/secrets/providers/awsProvider.ts` — AWS Secrets Manager SDK v3
-  - `src/lib/secrets/providers/vaultProvider.ts` — HashiCorp Vault KV v2
-  - `src/lib/secrets/secretsManager.ts` — orchestrator com cache (TTL=60s)
-  - `src/app/api/admin/secrets/status/route.ts` — admin status endpoint
-- [x] Phase C: Audit Compliance (SOC2, GDPR ready)
-  - `src/lib/audit/auditLog.ts` — logAuditEvent(), queryAuditLog(), countAuditLog()
-  - `src/lib/keys/keyRotation.ts` — Key TTL management
-  - `src/lib/gdpr/userDataExport.ts` — GDPR Art. 15/20 (data export)
-  - `src/lib/gdpr/userDataErasure.ts` — GDPR Art. 17 (right to erasure)
-  - `src/app/api/admin/audit/route.ts` — audit log query endpoint
-  - `src/app/api/admin/keys/ttl/route.ts` — key lifecycle management
-  - `src/app/api/admin/gdpr/export/route.ts` — user data export
-  - `src/app/api/admin/gdpr/erase/route.ts` — user data erasure
-  - `ComplianceTab.tsx` — dashboard compliance panel
-
-## Milestone 5: Production Readiness ✅
-
-- [x] Phase D: CI/CD Pipeline (GitHub Actions — CI + Release workflows)
-- [x] Phase E: Docker & Containerização (multi-stage Dockerfile + docker-compose)
-- [x] Phase F: Production Monitoring (health enhanced + Prometheus metrics)
-  - `GET /api/health` — DB, API keys, secrets status
-  - `GET /api/metrics` — Prometheus-compatible with METRICS_SECRET protection
-- [x] Phase G: OpenAPI Documentation (Scalar UI em /api-docs)
-  - `src/lib/openapi/spec.ts` — OpenAPI 3.1 spec
-  - `src/app/api-docs/page.tsx` — Scalar API Reference UI
-- [x] Phase H: Performance & Load Testing (load-test.ts com P95)
-  - `scripts/load-test.ts` — concurrent load test with P95 latency metrics
-  - `npm run load-test`
+> Fork do OmniRoute v3.5.2 (MIT License)  
+> Tagline: *"The right model, at the right moment."*  
+> Repositório: https://github.com/Vieira19Hub/Kairos
 
 ---
 
-## 🧭 Status Atual
+## Herança do OmniRoute (já implementado) ✅
 
-**Último commit:** `6c97989e` — Milestone 5: Production Readiness  
-**Branch:** 10 commits à frente da origin/main  
-**OmniRoute v3.5.2 — PRODUCTION READY 🚀**
-
-### Commits Recentes (5 sessões)
-
-| Commit | Descrição |
-|--------|-----------|
-| `70660664` | Phase 5 OAuth (AdminUsersTab, HUD, health remediation) |
-| `6aa2d421` | Phase B: Secrets Manager Integration (Doppler/AWS/Vault) |
-| `2ba10ddb` | Phase C: Audit Compliance (SOC2 + GDPR) |
-| `387b98cc` | docs: update ROADMAP — Milestone 4 complete |
-| `6c97989e` | Milestone 5: Production Readiness (Monitoring + OpenAPI + Load Test) |
-
-### Resumo de Implementação
-
-- **Phase 5 OAuth:** AdminUsersTab, HUD stats, health remediation API
-- **Phase B Secrets:** 4 providers (Doppler/AWS/Vault/Env) com cache 60s
-- **Phase C Audit:** 28 acções auditáveis, 7 GDPR, Key TTL
-- **Phase F Monitoring:** Health check melhorado + Prometheus metrics
-- **Phase G OpenAPI:** Scalar UI em `/api-docs`
-- **Phase H Load Test:** Script de carga com P95
-
-### 📌 Próximos Passos
-
-1. Push para origin/main quando tiveres acesso
-2. Configurar credenciais OAuth no `.env.local`
-3. Testar fluxo OAuth no browser
-4. Configurar GitHub Secrets (OMNI_MASTER_KEY_TEST, JWT_SECRET_TEST, METRICS_SECRET)
-5. Deploy com Docker + Traefik
+- [x] Core SSE Gateway
+- [x] OpenAI Compatibility Layer
+- [x] Dashboard V1
+- [x] Rate Limiting + Circuit Breaker
+- [x] OAuth (Google + GitHub)
+- [x] MCP 25 tools
+- [x] Smart Routing
+- [x] AES-256-GCM Encryption
+- [x] Secrets Manager (Doppler/AWS/Vault)
+- [x] Audit Compliance (SOC2 + GDPR)
+- [x] CI/CD + Docker + Monitoring
 
 ---
 
-_OmniRoute v3.5.2 — ALL MILESTONES COMPLETE ✅_  
-_Last updated: 2026-05-07_
+## Milestone 0: Foundation 🟡
+
+- [ ] Phase 0.1: Fork OmniRoute → repositório Kairos
+- [ ] Phase 0.2: Rebrand completo (OmniRoute → Kairos, OMNI_ → KAIROS_)
+- [ ] Phase 0.3: README com posicionamento Kairos
+- [ ] Phase 0.4: Estrutura de pastas para M1 e M2
+- [ ] Phase 0.5: Primeiro push para github.com/Vieira19Hub/Kairos
+
+**Bloqueio:** Push pendente — Gmail cheio
+
+---
+
+## Milestone 1: Token Economy Engine ⏳
+
+- [ ] Phase 1.1: Model Registry (local / free tier / paid)
+- [ ] Phase 1.2: Cost Estimator
+- [ ] Phase 1.3: Task Classifier (complexidade: low/medium/high/expert)
+- [ ] Phase 1.4: Cascade Router (local → open source → free tier → pago)
+- [ ] Phase 1.5: Savings Tracker (SQLite)
+- [ ] Phase 1.6: API Endpoints (/economy/route, /economy/savings, /economy/models)
+
+**Prompt:** `PROMPT_Kairos_M1_TokenEconomy.md` ✅ pronto
+
+---
+
+## Milestone 2: Agent Bootstrap System ⏳
+
+- [ ] Phase 2.1: Bootstrap Detector
+- [ ] Phase 2.2: GSD Installer (Antigravity)
+- [ ] Phase 2.3: Skills Sync (C:\..\.agents\skills)
+- [ ] Phase 2.4: Bootstrap API
+- [ ] Phase 2.5: Skills Registry
+
+**Prompt:** `PROMPT_Kairos_M2_AgentBootstrap.md` ⏳ a gerar
+
+---
+
+## Milestone 3: Model Ecosystem ⏳
+
+- [ ] Phase 3.1: Ollama + LM Studio (local)
+- [ ] Phase 3.2: Llama 3, Mistral, Qwen (open source)
+- [ ] Phase 3.3: Kimi K2, GLM-Z, Gemini Flash, DeepSeek (free tier)
+- [ ] Phase 3.4: Claude, GPT-4o (paid — herdado)
+- [ ] Phase 3.5: Model Benchmarks automáticos
+
+---
+
+## Milestone 4: Enterprise Features ⏳
+
+- [ ] Phase 4.1: Multi-tenant
+- [ ] Phase 4.2: Team Skills partilhadas
+- [ ] Phase 4.3: Audit + Compliance (herdado)
+- [ ] Phase 4.4: SSO Enterprise (SAML + OIDC)
+- [ ] Phase 4.5: Usage Reports por equipa
+
+---
+
+## Milestone 5: Distribution ⏳
+
+- [ ] Phase 5.1: CLI installer (npx create-kairos-app)
+- [ ] Phase 5.2: Docker Hub image pública
+- [ ] Phase 5.3: Skills Marketplace
+- [ ] Phase 5.4: Landing page + docs
+- [ ] Phase 5.5: Pricing + billing
+
+---
+
+## 🧭 Próxima Sessão — Por onde começar
+
+1. **Resolver Gmail** → libertar espaço → gerar PAT GitHub (Vieira19Hub)
+2. **Executar** `PROMPT_Kairos_M0_Foundation.md` — fork + rebrand
+3. **Push** para github.com/Vieira19Hub/Kairos
+4. **Executar** `PROMPT_Kairos_M1_TokenEconomy.md`
+
+---
+
+_Last updated: 2026-05-07_  
+_Próxima sessão: começar pelo Gmail → PAT → PROMPT_Kairos_M0_Foundation.md_

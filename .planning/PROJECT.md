@@ -1,103 +1,85 @@
-# OmniRoute — Project Summary
+# PROJECT.md — Kairos AI Gateway
 
-## 📁 Project Structure
-
-```
-OmniRoute/
-├── src/                          # Main source code
-│   ├── app/                     # Next.js App Router pages
-│   │   ├── (dashboard)/dashboard/  # Dashboard pages
-│   │   └── api/               # API routes
-│   ├── lib/                  # Core libraries
-│   │   ├── crypto.ts         # AES-256-GCM encryption (NEW)
-│   │   ├── providerKeyStore.ts # Encrypted key storage (NEW)
-│   │   └── db/              # SQLite database modules
-│   ├── open-sse/             # SSE engine workspace
-│   │   ├── handlers/        # Request handlers
-│   │   ├── services/       # Business logic
-│   │   ├── executors/       # Provider executors
-│   │   └── mcp-server/     # MCP server (25 tools)
-│   ├── middleware/         # Middleware
-│   └── shared/             # Shared utilities
-├── electron/                # Electron desktop app
-├── scripts/                  # Scripts
-│   ├── migrate-keys.ts     # Key migration (NEW)
-│   ├── generate-master-key.ts # Master key generator (NEW)
-│   ├── setup-oauth-env.ts  # OAuth setup script (NEW)
-│   ├── verify-oauth-env.ts  # OAuth verification (NEW)
-│   └── test-oauth-endpoints.ts # OAuth test (NEW)
-├── .planning/               # Planning documents
-└── tests/                   # Test suites
-```
-
-## ✅ Milestones Complete
-
-| Milestone               | Status         | Notes                             |
-| ----------------------- | -------------- | --------------------------------- |
-| 1. Protocol & Stability | ✅ Complete    | Core gateway                      |
-| 2. Ecosystem Expansion  | ✅ Complete    | MCP, Electron, Analytics          |
-| 3. Intelligence         | ✅ Complete    | Smart Routing, Fallback, Plugins  |
-| 4. Security             | 🟡 In Progress | Phase A & B done, Phase C pending |
-
-## 🔐 Security — Phase A (Complete)
-
-```bash
-# Generate master key
-npx ts-node scripts/generate-master-key.ts
-
-# Migrate existing keys
-npx ts-node scripts/migrate-keys.ts
-
-# Verify OAuth environment
-npx tsx scripts/verify-oauth-env.ts
-```
-
-Environment variables needed:
-
-```
-OMNI_MASTER_KEY=<64-char hex>  # From generate-master-key.ts
-GOOGLE_CLIENT_ID=<OAuth ID>
-GOOGLE_CLIENT_SECRET=<OAuth Secret>
-GITHUB_CLIENT_ID=<OAuth ID>
-GITHUB_CLIENT_SECRET=<OAuth Secret>
-```
-
-## 📋 Key Commands
-
-| Command                  | Description      |
-| ------------------------ | ---------------- |
-| `npm run dev`            | Start dev server |
-| `npm run build`          | Production build |
-| `npm run electron:dev`   | Run Electron app |
-| `npm run test:unit`      | Run unit tests   |
-| `npm run test:vitest`    | Run vitest tests |
-| `npm run lint`           | ESLint           |
-| `npm run typecheck:core` | TypeScript check |
-
-## 🎯 Next Steps
-
-1. **Phase C**: Audit compliance (SOC2, GDPR)
-2. Configure OAuth credentials in .env.local
-3. Complete user management UI in dashboard
-
-## 📊 Tech Stack
-
-- **Runtime**: Next.js 16, Node.js 22
-- **Database**: SQLite (better-sqlite3)
-- **Streaming**: Custom SSE engine (open-sse)
-- **Auth**: Password protection + OAuth (Google/GitHub)
-- **Encryption**: AES-256-GCM (envelope)
-- **Styling**: Tailwind CSS v4
-- **Desktop**: Electron
-
-## 🔗 Endpoints
-
-- Gateway: `http://localhost:20128/v1/chat/completions`
-- Dashboard: `http://localhost:20128/dashboard`
-- MCP SSE: `http://localhost:20128/api/mcp/sse`
-- MCP Stream: `http://localhost:20128/api/mcp/stream`
+> **Data:** 2026-05-07  
+> **Versão:** 1.0.0  
+> **Base:** Fork do OmniRoute v3.5.2 (MIT License)  
+> **Repositório:** https://github.com/Vieira19Hub/Kairos (push pendente)  
+> **Stack:** Next.js 16, Node.js 22, SQLite, Electron, SSE Engine
 
 ---
 
-_Last updated: 2026-05-06_
-_Status: Production Ready (Phase A & B Security Complete)_
+## Estado do Projecto
+
+| Milestone | Status |
+|-----------|--------|
+| Milestone 0 — Foundation (Fork + Rebrand) | 🟡 Em curso |
+| Milestone 1 — Token Economy Engine | ⏳ Por iniciar |
+| Milestone 2 — Agent Bootstrap (GSD + Skills) | ⏳ Por iniciar |
+| Milestone 3 — Model Ecosystem | ⏳ Por iniciar |
+| Milestone 4 — Enterprise Features | ⏳ Por iniciar |
+| Milestone 5 — Distribution | ⏳ Por iniciar |
+
+---
+
+## O que foi feito hoje (2026-05-07)
+
+- ✅ Decisão de criar o Kairos como produto próprio (fork do OmniRoute, MIT)
+- ✅ Nome definido: **Kairos** — *"The right model, at the right moment."*
+- ✅ Repositório criado no GitHub: github.com/Vieira19Hub/Kairos
+- ✅ Roadmap completo desenhado (5 Milestones)
+- ✅ Prompts gerados:
+  - `PROMPT_Kairos_M0_Foundation.md` — Fork + Rebrand
+  - `PROMPT_Kairos_M1_TokenEconomy.md` — Token Economy Engine
+  - `ROADMAP_Kairos.md` — Roadmap completo
+- ⏳ Push para GitHub pendente (Gmail cheio — resolver na próxima sessão)
+
+---
+
+## Configuração do Ambiente
+
+### Directório de trabalho
+```
+C:\Users\marvi\Desktop\.Agents-skills\OmniRoute  ← base actual (ainda OmniRoute)
+C:\Users\marvi\Desktop\.Agents-skills\Kairos     ← criar aqui na próxima sessão
+```
+
+### Skills disponíveis
+```
+C:\Users\marvi\Desktop\.Agents-skills\.agents\skills
+```
+
+### GSD
+```
+Instalado no Antigravity
+```
+
+### Variáveis de ambiente (`.env.local`)
+```
+OMNI_MASTER_KEY=90bdb5a4e26d669f888f4703ea01854f70ede29e78c2ef0853c497c8536bbb37
+JWT_SECRET= (a configurar)
+```
+
+---
+
+## Bloqueios Activos
+
+| Bloqueio | Causa | Solução |
+|----------|-------|---------|
+| Push para GitHub impossível | Gmail cheio → sem verificação email | Libertar espaço Gmail → gerar PAT |
+| SSH negada em Vieira19Hub | Chave não adicionada (pediu email) | Idem |
+| Rebrand OmniRoute → Kairos | Não iniciado (aguarda push) | Iniciar após push |
+
+---
+
+## Prompts Disponíveis para Próxima Sessão
+
+| Ficheiro | Fase | Estado |
+|----------|------|--------|
+| `PROMPT_Kairos_M0_Foundation.md` | Milestone 0 — Fork + Rebrand | ⏳ Executar primeiro |
+| `PROMPT_Kairos_M1_TokenEconomy.md` | Milestone 1 — Token Economy | ⏳ Após M0 |
+| `PROMPT_Kairos_M2_AgentBootstrap.md` | Milestone 2 — GSD + Skills | ⏳ A gerar |
+
+---
+
+_Last updated: 2026-05-07_  
+_Próxima sessão: Continuar com PROMPT_Kairos_M0_Foundation.md_
