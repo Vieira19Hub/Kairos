@@ -1,9 +1,6 @@
-import {
-  type SecretsProvider,
-  type SecretsProviderConfig,
-} from "./secretsProvider";
+import { type SecretsProvider, type SecretsProviderConfig } from "./secretsProvider";
 
-const ENV_PREFIX = "OMNI_SECRETS_";
+const ENV_PREFIX = "KAIROS_SECRETS_";
 
 export class EnvSecretsProvider implements SecretsProvider {
   readonly config: SecretsProviderConfig = {
@@ -21,13 +18,11 @@ export class EnvSecretsProvider implements SecretsProvider {
     return process.env[envKey] ?? null;
   }
 
-  async getSecrets(prefix?: string): Promise<
-    Array<{ key: string; value: string; version?: number; updatedAt?: number }>
-  > {
+  async getSecrets(
+    prefix?: string
+  ): Promise<Array<{ key: string; value: string; version?: number; updatedAt?: number }>> {
     const results: Array<{ key: string; value: string }> = [];
-    const searchPrefix = prefix
-      ? ENV_PREFIX + prefix.toUpperCase().replace(/-/g, "_")
-      : ENV_PREFIX;
+    const searchPrefix = prefix ? ENV_PREFIX + prefix.toUpperCase().replace(/-/g, "_") : ENV_PREFIX;
 
     for (const [envKey, value] of Object.entries(process.env)) {
       if (!envKey.startsWith(searchPrefix)) continue;

@@ -36,7 +36,7 @@ const CHECKS: Check[] = [
     hint: "Email do primeiro admin (opcional mas recomendado)",
   },
   {
-    key: "OMNI_MASTER_KEY",
+    key: "KAIROS_MASTER_KEY",
     required: true,
     condition: (v) => v.length === 64,
     hint: "Corre: npx tsx scripts/generate-master-key.ts",
@@ -129,7 +129,7 @@ function main() {
   const env = parseEnv(readFileSync(ENV_PATH, "utf-8"));
   let totalErrors = 0;
 
-  console.log("🔍 OmniRoute — Verificação de Ambiente OAuth\n");
+  console.log("🔍 Kairos — Verificação de Ambiente OAuth\n");
   console.log(`   Ficheiro: ${ENV_PATH}`);
 
   totalErrors += runChecks(CHECKS, env, "🔐 Variáveis obrigatórias");

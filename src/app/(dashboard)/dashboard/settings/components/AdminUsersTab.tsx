@@ -8,8 +8,8 @@ import DataTable from "@/shared/components/DataTable";
 import Avatar from "@/shared/components/Avatar";
 import Toggle from "@/shared/components/Toggle";
 import Select from "@/shared/components/Select";
+import { useNotificationStore } from "@/store/notificationStore";
 import Button from "@/shared/components/Button";
-import { NotificationService } from "@/shared/services/NotificationService";
 
 interface AdminUser {
   id: string;
@@ -26,6 +26,7 @@ interface AdminUser {
 export default function AdminUsersTab() {
   const t = useTranslations("admin");
   const tCommon = useTranslations("common");
+  const notify = useNotificationStore();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -60,13 +61,13 @@ export default function AdminUsersTab() {
 
       const data = await res.json();
       if (data.success) {
-        NotificationService.success(t("successUpdate"));
+        notify.success(t("successUpdate"));
         fetchUsers();
       } else {
-        NotificationService.error(data.error || t("errorUpdate"));
+        notify.error(data.error || t("errorUpdate"));
       }
     } catch (error) {
-      NotificationService.error(t("errorUpdate"));
+      notify.error(t("errorUpdate"));
     } finally {
       setUpdatingId(null);
     }

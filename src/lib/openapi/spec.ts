@@ -1,15 +1,14 @@
 export const openapiSpec = {
   openapi: "3.1.0",
   info: {
-    title: "OmniRoute API",
+    title: "Kairos API",
     version: "3.5.2",
-    description: "AI Gateway com SSE, Smart Routing, MCP e OAuth. Route qualquer LLM através de um endpoint único.",
-    contact: { email: "admin@omniroute.dev", url: "https://omniroute.online" },
-    license: { name: "MIT", url: "https://github.com/diegosouzapw/OmniRoute/blob/main/LICENSE" },
+    description:
+      "AI Gateway com SSE, Smart Routing, MCP e OAuth. Route qualquer LLM através de um endpoint único.",
+    contact: { email: "admin@kairos.dev", url: "https://github.com/Vieira19Hub/Kairos" },
+    license: { name: "MIT", url: "https://github.com/Vieira19Hub/Kairos/blob/main/LICENSE" },
   },
-  servers: [
-    { url: "http://localhost:20128", description: "Local" },
-  ],
+  servers: [{ url: "http://localhost:20128", description: "Local" }],
   tags: [
     { name: "AI", description: "Chat Completions e streaming SSE (OpenAI-compatible)" },
     { name: "Auth", description: "Autenticação OAuth (Google/GitHub) e password" },
@@ -22,10 +21,17 @@ export const openapiSpec = {
       get: {
         tags: ["Health"],
         summary: "Health check completo",
-        description: "Verifica estado da base de dados, API keys e Secrets Manager. Retorna 503 se houver erros.",
+        description:
+          "Verifica estado da base de dados, API keys e Secrets Manager. Retorna 503 se houver erros.",
         responses: {
-          "200": { description: "Sistema saudável", content: { "application/json": { schema: { type: "object" } } } },
-          "503": { description: "Sistema degradado ou com erros", content: { "application/json": { schema: { type: "object" } } } },
+          "200": {
+            description: "Sistema saudável",
+            content: { "application/json": { schema: { type: "object" } } },
+          },
+          "503": {
+            description: "Sistema degradado ou com erros",
+            content: { "application/json": { schema: { type: "object" } } },
+          },
         },
       },
     },
@@ -33,10 +39,14 @@ export const openapiSpec = {
       get: {
         tags: ["Health"],
         summary: "Métricas Prometheus",
-        description: "Endpoint compatível com Prometheus para scraping. Protegido por METRICS_SECRET se configurado.",
+        description:
+          "Endpoint compatível com Prometheus para scraping. Protegido por METRICS_SECRET se configurado.",
         security: [],
         responses: {
-          "200": { description: "Métricas em formato Prometheus (text/plain)", content: { "text/plain": { schema: { type: "string" } } } },
+          "200": {
+            description: "Métricas em formato Prometheus (text/plain)",
+            content: { "text/plain": { schema: { type: "string" } } },
+          },
           "401": { description: "Token inválido quando METRICS_SECRET está configurado" },
         },
       },
@@ -70,7 +80,8 @@ export const openapiSpec = {
       post: {
         tags: ["AI"],
         summary: "Chat Completions (OpenAI-compatible)",
-        description: "Endpoint compatível com a API OpenAI. Suporta streaming SSE, tools, vision e todas as funcionalidades avançadas.",
+        description:
+          "Endpoint compatível com a API OpenAI. Suporta streaming SSE, tools, vision e todas as funcionalidades avançadas.",
         security: [{ ApiKeyAuth: [] }],
         requestBody: {
           required: true,
@@ -80,7 +91,11 @@ export const openapiSpec = {
                 type: "object",
                 required: ["model", "messages"],
                 properties: {
-                  model: { type: "string", example: "claude-sonnet-4-20250514", description: "ID do modelo" },
+                  model: {
+                    type: "string",
+                    example: "claude-sonnet-4-20250514",
+                    description: "ID do modelo",
+                  },
                   messages: {
                     type: "array",
                     items: {
@@ -115,17 +130,57 @@ export const openapiSpec = {
       get: {
         tags: ["Compliance"],
         summary: "Query do audit log",
-        description: "Lista entradas do audit log com filtros. Requer autenticação de admin (cookie auth_token).",
+        description:
+          "Lista entradas do audit log com filtros. Requer autenticação de admin (cookie auth_token).",
         security: [{ CookieAuth: [] }],
         parameters: [
-          { name: "actorId", in: "query", schema: { type: "string" }, description: "Filtrar por ID do actor" },
-          { name: "action", in: "query", schema: { type: "string" }, description: "Filtrar por tipo de acção" },
-          { name: "resource", in: "query", schema: { type: "string" }, description: "Filtrar por recurso" },
-          { name: "severity", in: "query", schema: { type: "string", enum: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] } },
-          { name: "from", in: "query", schema: { type: "string", format: "date-time" }, description: "Data de início" },
-          { name: "to", in: "query", schema: { type: "string", format: "date-time" }, description: "Data de fim" },
-          { name: "limit", in: "query", schema: { type: "integer", default: 50 }, description: "Limite de resultados" },
-          { name: "offset", in: "query", schema: { type: "integer", default: 0 }, description: "Offset para paginação" },
+          {
+            name: "actorId",
+            in: "query",
+            schema: { type: "string" },
+            description: "Filtrar por ID do actor",
+          },
+          {
+            name: "action",
+            in: "query",
+            schema: { type: "string" },
+            description: "Filtrar por tipo de acção",
+          },
+          {
+            name: "resource",
+            in: "query",
+            schema: { type: "string" },
+            description: "Filtrar por recurso",
+          },
+          {
+            name: "severity",
+            in: "query",
+            schema: { type: "string", enum: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] },
+          },
+          {
+            name: "from",
+            in: "query",
+            schema: { type: "string", format: "date-time" },
+            description: "Data de início",
+          },
+          {
+            name: "to",
+            in: "query",
+            schema: { type: "string", format: "date-time" },
+            description: "Data de fim",
+          },
+          {
+            name: "limit",
+            in: "query",
+            schema: { type: "integer", default: 50 },
+            description: "Limite de resultados",
+          },
+          {
+            name: "offset",
+            in: "query",
+            schema: { type: "integer", default: 0 },
+            description: "Offset para paginação",
+          },
         ],
         responses: {
           "200": { description: "Entradas do audit log com total e metadata" },
@@ -138,7 +193,8 @@ export const openapiSpec = {
       get: {
         tags: ["Compliance"],
         summary: "Status das API keys",
-        description: "Lista estado de expiração de todas as API keys de providers. Requer autenticação de admin.",
+        description:
+          "Lista estado de expiração de todas as API keys de providers. Requer autenticação de admin.",
         security: [{ CookieAuth: [] }],
         responses: {
           "200": { description: "Lista de status das keys com TTL" },
@@ -173,10 +229,17 @@ export const openapiSpec = {
       get: {
         tags: ["Compliance"],
         summary: "Exportar dados de utilizador (GDPR Art. 15/20)",
-        description: "Exporta todos os dados pessoais de um utilizador em JSON. Requer autenticação de admin.",
+        description:
+          "Exporta todos os dados pessoais de um utilizador em JSON. Requer autenticação de admin.",
         security: [{ CookieAuth: [] }],
         parameters: [
-          { name: "userId", in: "query", required: true, schema: { type: "string" }, description: "ID do utilizador" },
+          {
+            name: "userId",
+            in: "query",
+            required: true,
+            schema: { type: "string" },
+            description: "ID do utilizador",
+          },
         ],
         responses: {
           "200": { description: "JSON download com perfil e histórico de auditoria" },
@@ -188,7 +251,8 @@ export const openapiSpec = {
       post: {
         tags: ["Compliance"],
         summary: "Anonimizar dados de utilizador (GDPR Art. 17)",
-        description: "Anonimiza dados pessoais保留 audit logs. Requer confirmação com confirm: 'ERASE_USER_DATA'.",
+        description:
+          "Anonimiza dados pessoais保留 audit logs. Requer confirmação com confirm: 'ERASE_USER_DATA'.",
         security: [{ CookieAuth: [] }],
         requestBody: {
           content: {
@@ -215,7 +279,8 @@ export const openapiSpec = {
       get: {
         tags: ["Compliance"],
         summary: "Status do Secrets Manager",
-        description: "Retorna estado do orchestrator de secrets (Doppler/AWS/Vault/Env) com cache info.",
+        description:
+          "Retorna estado do orchestrator de secrets (Doppler/AWS/Vault/Env) com cache info.",
         security: [{ CookieAuth: [] }],
         responses: {
           "200": { description: "Status completo com providers e cache" },
@@ -259,8 +324,18 @@ export const openapiSpec = {
   },
   components: {
     securitySchemes: {
-      ApiKeyAuth: { type: "apiKey", in: "header", name: "Authorization", description: "Bearer token ou API key" },
-      CookieAuth: { type: "apiKey", in: "cookie", name: "auth_token", description: "JWT cookie HttpOnly" },
+      ApiKeyAuth: {
+        type: "apiKey",
+        in: "header",
+        name: "Authorization",
+        description: "Bearer token ou API key",
+      },
+      CookieAuth: {
+        type: "apiKey",
+        in: "cookie",
+        name: "auth_token",
+        description: "JWT cookie HttpOnly",
+      },
     },
   },
 };

@@ -3,7 +3,7 @@
  *
  * Uses envelope encryption to protect API keys of LLM providers.
  * Each key is encrypted with a unique IV before storing in the database.
- * The master key is loaded from environment variable OMNI_MASTER_KEY.
+ * The master key is loaded from environment variable KAIROS_MASTER_KEY.
  *
  * Usage:
  *   const { encrypt, decrypt, isMasterKeyConfigured } = await import("./lib/crypto");
@@ -27,7 +27,7 @@ const SCHEMA_VERSION = 1;
 
 export class MasterKeyNotConfiguredError extends Error {
   constructor() {
-    super("OMNI_MASTER_KEY environment variable is not configured");
+    super("KAIROS_MASTER_KEY environment variable is not configured");
     this.name = "MasterKeyNotConfiguredError";
   }
 }
@@ -54,21 +54,21 @@ let _masterKey: Buffer | null = null;
 function getMasterKey(): Buffer {
   if (_masterKey) return _masterKey;
 
-  const keyHex = process.env.OMNI_MASTER_KEY;
+  const keyHex = process.env.KAIROS_MASTER_KEY;
   if (!keyHex) {
     throw new MasterKeyNotConfiguredError();
   }
 
   if (keyHex.length !== 64) {
     throw new Error(
-      `Invalid OMNI_MASTER_KEY: expected 64 hex characters (32 bytes), got ${keyHex.length}. ` +
+      `Invalid KAIROS_MASTER_KEY: expected 64 hex characters (32 bytes), got ${keyHex.length}. ` +
         `Run: npx ts-node scripts/generate-master-key.ts`
     );
   }
 
   const key = Buffer.from(keyHex, "hex");
   if (key.length !== KEY_LENGTH) {
-    throw new Error(`Invalid OMNI_MASTER_KEY: must be exactly ${KEY_LENGTH} bytes`);
+    throw new Error(`Invalid KAIROS_MASTER_KEY: must be exactly ${KEY_LENGTH} bytes`);
   }
 
   _masterKey = key;
@@ -76,7 +76,7 @@ function getMasterKey(): Buffer {
 }
 
 export function isMasterKeyConfigured(): boolean {
-  return !!process.env.OMNI_MASTER_KEY && process.env.OMNI_MASTER_KEY.length === 64;
+  return !!process.env.KAIROS_MASTER_KEY && process.env.KAIROS_MASTER_KEY.length === 64;
 }
 
 export async function encrypt(plaintext: string): Promise<EncryptedValue> {

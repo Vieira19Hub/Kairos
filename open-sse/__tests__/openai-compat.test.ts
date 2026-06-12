@@ -5,7 +5,7 @@ const BASE_URL = process.env.OPENAI_COMPAT_TEST_URL || "http://localhost:20128";
 
 describe.skip("OpenAI Compatibility Suite", () => {
   const apiKey = "test-key";
-  let server: Awaited<ReturnType<typeof import("../testServer")> | null = null;
+  let server: Awaited<ReturnType<typeof import("../testServer")>> | null = null;
 
   beforeAll(async () => {
     // In real tests, start a mock server

@@ -10,7 +10,7 @@
 import { randomBytes } from "node:crypto";
 
 function main() {
-  console.log("\n🔑 OmniRoute Master Key Generator\n");
+  console.log("\n🔑 Kairos Master Key Generator\n");
 
   const key = randomBytes(32);
   const keyHex = key.toString("hex");
@@ -20,7 +20,7 @@ function main() {
   console.log("(NUNCA commite este valor para o repositório)\n");
   console.log("  .env.local:");
   console.log("  ──────────");
-  console.log(`  OMNI_MASTER_KEY=${keyHex}`);
+  console.log(`  KAIROS_MASTER_KEY=${keyHex}`);
   console.log("\n");
   console.log("⚠️  Para produção, use um secrets manager:");
   console.log("  • Doppler (https://doppler.com)");

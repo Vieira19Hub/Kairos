@@ -1,11 +1,11 @@
 {
-  "name": "omniroute",
+  "name": "kairos",
   "version": "3.5.2",
-  "description": "Smart AI Router with auto fallback — route to FREE & cheap models, zero downtime. Works with Cursor, Cline, Claude Desktop, Codex, and any OpenAI-compatible tool.",
+  "description": "Smart AI Gateway and Router with auto fallback — route to FREE, cheap, and local models. Zero downtime.",
   "type": "module",
   "bin": {
-    "omniroute": "bin/omniroute.mjs",
-    "omniroute-reset-password": "bin/reset-password.mjs"
+    "kairos": "bin/omniroute.mjs",
+    "kairos-reset-password": "bin/reset-password.mjs"
   },
   "files": [
     "bin/",
@@ -36,15 +36,16 @@
     "cline",
     "codex",
     "llm",
-    "auto-fallback"
+    "auto-fallback",
+    "kairos"
   ],
   "license": "MIT",
-  "author": "diegosouzapw",
+  "author": "Vieira19Hub",
   "repository": {
     "type": "git",
-    "url": "https://github.com/diegosouzapw/OmniRoute"
+    "url": "https://github.com/Vieira19Hub/Kairos.git"
   },
-  "homepage": "https://omniroute.online",
+  "homepage": "https://github.com/Vieira19Hub/Kairos",
   "scripts": {
     "dev": "node scripts/run-next.mjs dev",
     "build": "node scripts/build-next-isolated.mjs",

@@ -38,10 +38,10 @@ const PROVIDER_ENV_KEYS: Record<string, string> = {
 };
 
 async function main() {
-  console.log("\n🔐 OmniRoute Key Migration Script\n");
+  console.log("\n🔐 Kairos Key Migration Script\n");
 
   if (!isMasterKeyConfigured()) {
-    console.error("❌ ERRO: OMNI_MASTER_KEY não configurada!");
+    console.error("❌ ERRO: KAIROS_MASTER_KEY não configurada!");
     console.log("\nExecute primeiro:");
     console.log("  npx ts-node scripts/generate-master-key.ts");
     process.exit(1);
@@ -70,7 +70,10 @@ async function main() {
     const line = envLines.find((l) => l.startsWith(`${envVar}=`));
     if (!line) continue;
 
-    const plainKey = line.split("=")[1]?.trim().replace(/^["']|["']$/g, "");
+    const plainKey = line
+      .split("=")[1]
+      ?.trim()
+      .replace(/^["']|["']$/g, "");
     if (!plainKey || plainKey.startsWith("${")) continue;
 
     const existingInDb = (await listProviders()).find((p) => p.provider === provider);

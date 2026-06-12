@@ -350,7 +350,7 @@ declare global {
   var __omnirouteDb: import("better-sqlite3").Database | undefined;
 }
 
-function getDb(): SqliteDatabase | null {
+export function getDb(): SqliteDatabase | null {
   return globalThis.__omnirouteDb ?? null;
 }
 

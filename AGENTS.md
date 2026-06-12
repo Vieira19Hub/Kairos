@@ -245,6 +245,18 @@ Request middleware including `promptInjectionGuard.ts`.
 
 ---
 
+## GSD Workflow & Skills Integration
+
+This project uses GSD (Get Shit Done) as its primary workflow engine, tracking milestones via `.planning/ROADMAP.md` and `.planning/PROJECT.md`.
+
+When planning or executing any phase:
+
+1. **Identify Skills**: Refer to `.agents/AGENT_BOOTSTRAP.md` to select the specific subset of skills required for the task.
+2. **Document in GSD**: Always document these under a `## Required Skills` section in the phase's `SPEC.md` or `PLAN.md`.
+3. **Focus Context**: During execution, load only the identified skills to preserve token context and keep behavior predictable.
+
+---
+
 ## Review Focus
 
 - **DB ops** go through `src/lib/db/` modules, never raw SQL in routes

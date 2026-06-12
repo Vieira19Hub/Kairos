@@ -1,5 +1,5 @@
 /**
- * Global Type Declarations for OmniRoute
+ * Global Type Declarations for Kairos
  *
  * Ambient declarations for modules and globals that don't ship their own types.
  */
@@ -16,7 +16,7 @@ declare namespace NodeJS {
     API_PORT?: string;
     API_HOST?: string;
     DASHBOARD_PORT?: string;
-    OMNIROUTE_PORT?: string;
+    KAIROS_PORT?: string;
     NODE_ENV?: "development" | "production" | "test";
   }
 }

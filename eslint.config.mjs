@@ -53,6 +53,9 @@ const eslintConfig = [
       "app/.next/**",
       // CLI package copy directory
       "clipr/**",
+      // Dashboard build output and dependencies
+      "dashboard/dist/**",
+      "dashboard/node_modules/**",
     ],
   },
 ];

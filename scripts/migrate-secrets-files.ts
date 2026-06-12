@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Migrates existing plaintext secrets files to encrypted format
- * Usage: OMNI_MASTER_KEY=... npx tsx scripts/migrate-secrets-files.ts
+ * Usage: KAIROS_MASTER_KEY=... npx tsx scripts/migrate-secrets-files.ts
  */
 
 import os from "os";
@@ -30,11 +30,11 @@ const FILES_TO_MIGRATE = [
 ];
 
 async function migrate() {
-  console.log("🔐 OmniRoute Secrets Migration\n");
+  console.log("🔐 Kairos Secrets Migration\n");
 
   if (!isMasterKeyConfigured()) {
-    console.error("❌ OMNI_MASTER_KEY not configured. Aborting.");
-    console.error("   Set OMNI_MASTER_KEY in .env.local or environment");
+    console.error("❌ KAIROS_MASTER_KEY not configured. Aborting.");
+    console.error("   Set KAIROS_MASTER_KEY in .env.local or environment");
     process.exit(1);
   }
 

@@ -1,6 +1,6 @@
-# 🚀 OmniRoute — The Free AI Gateway
+# 🚀 Kairos — The Smart AI Gateway
 
-### Never stop coding. Smart routing to **FREE & low-cost AI models** with automatic fallback.
+### Never stop coding. Smart routing to **FREE, cheap, and local AI models** with automatic fallback.
 
 _Your universal API proxy — one endpoint, 60+ providers, zero downtime. Now with **MCP Server (25 tools)**, **A2A Protocol**, **Memory/Skills Systems** & **Electron Desktop App**._
 
